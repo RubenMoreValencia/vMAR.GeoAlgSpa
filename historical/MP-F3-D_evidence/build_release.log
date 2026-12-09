@@ -1,0 +1,37 @@
+[  7%] Building C object CMakeFiles/vmar_geoalgspa.dir/src/bridge.c.o
+[ 10%] Building C object CMakeFiles/vmar_geoalgspa.dir/src/lie_bridge.c.o
+[ 14%] Building C object CMakeFiles/vmar_geoalgspa.dir/src/geoalgspa.c.o
+[ 10%] Building C object CMakeFiles/vmar_geoalgspa.dir/src/fundamentals_bridge.c.o
+[ 17%] Building C object CMakeFiles/vmar_geoalgspa.dir/src/spatial.c.o
+[ 21%] Building C object CMakeFiles/vmar_geoalgspa.dir/src/fundamentals.c.o
+[ 25%] Building C object CMakeFiles/vmar_geoalgspa.dir/src/lie.c.o
+[ 28%] Building C object CMakeFiles/vmar_geoalgspa.dir/src/geometry.c.o
+[ 32%] Building C object CMakeFiles/vmar_geoalgspa.dir/src/differential.c.o
+[ 35%] Building C object CMakeFiles/vmar_geoalgspa.dir/src/interpolation.c.o
+[ 39%] Building C object CMakeFiles/vmar_geoalgspa.dir/src/geometry_bridge.c.o
+[ 42%] Linking C shared library libvmar_geoalgspa.so
+[ 42%] Built target vmar_geoalgspa
+[ 46%] Building C object CMakeFiles/geo_random.dir/tests/geo_random.c.o
+[ 50%] Building C object CMakeFiles/geo_spatial.dir/tests/geo_spatial.c.o
+[ 53%] Building C object CMakeFiles/geo_lie.dir/tests/geo_lie.c.o
+[ 57%] Building C object CMakeFiles/geo_geometry.dir/tests/geo_geometry.c.o
+[ 60%] Building C object CMakeFiles/geo_example.dir/examples/consumer.c.o
+[ 64%] Building C object CMakeFiles/geo_contracts.dir/tests/geo_contracts.c.o
+[ 67%] Building C object CMakeFiles/geo_fundamentals.dir/tests/geo_fundamentals.c.o
+[ 71%] Building C object CMakeFiles/geo_a_consumer.dir/examples/fundamentals.c.o
+[ 75%] Linking C executable geo_random
+[ 78%] Linking C executable geo_spatial
+[ 82%] Linking C executable geo_a_consumer
+[ 82%] Built target geo_random
+[ 85%] Linking C executable geo_contracts
+[ 89%] Linking C executable geo_example
+[ 89%] Built target geo_spatial
+[ 89%] Built target geo_example
+[ 89%] Built target geo_a_consumer
+[ 89%] Built target geo_contracts
+[ 92%] Linking C executable geo_fundamentals
+[ 96%] Linking C executable geo_geometry
+[ 96%] Built target geo_fundamentals
+[100%] Linking C executable geo_lie
+[100%] Built target geo_lie
+[100%] Built target geo_geometry

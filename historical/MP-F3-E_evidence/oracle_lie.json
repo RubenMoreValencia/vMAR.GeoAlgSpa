@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "seed": 7312026,
+  "scenarios": {
+    "so2": 64,
+    "so3": 64,
+    "se2": 64,
+    "se3": 64
+  },
+  "additional_nonprincipal_scenarios": 12,
+  "operations_exercised": 40,
+  "experiments": {
+    "GEO-E04": {
+      "checks": 512,
+      "max_abs": 9.992007221626409e-16,
+      "max_scaled": 4.996003610813204e-16
+    },
+    "GEO-E05": {
+      "checks": 1284,
+      "max_abs": 1.8096635301390052e-14,
+      "max_scaled": 9.46009055643741e-15
+    },
+    "GEO-E06": {
+      "checks": 384,
+      "max_abs": 1.3322676295501878e-15,
+      "max_scaled": 4.522166270016539e-16
+    },
+    "GEO-E07": {
+      "checks": 512,
+      "max_abs": 8.881784197001252e-16,
+      "max_scaled": 3.793462849649883e-16
+    },
+    "GEO-E08": {
+      "checks": 2060,
+      "max_abs": 1.0380585280245214e-14,
+      "max_scaled": 7.0705149062326595e-15
+    }
+  },
+  "total_checks": 4752,
+  "python": "3.13.5",
+  "numpy": "2.3.5",
+  "scipy": "1.17.0",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "note": "Each check compares arrays (not each scalar separately); scaled=max abs(delta)/(1+abs(reference)), tol=2e-10 unless exact. Oracles SciPy expm, expm_frechet and matrix identities. No runtime dependency."
+}

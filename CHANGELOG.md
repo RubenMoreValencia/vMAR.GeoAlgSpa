@@ -1,0 +1,50 @@
+# 1.0.0 — MP-F3-Final (publication candidate)
+
+- Preserve all 14 E mathematical source files, 107 public symbols, 123 FFI protocol contracts and native loader ABI epoch 0; NumAlg 1.2.0 unchanged.
+- Add F01–F06 boundary oracle (265 comparisons, four expected rejections), F10 installed consumer (336 checks on 1..16 chain factors), ABI replay E→Final, full A–E regression, isolated B/C benchmark with three trials and reproducible Final RStudio entry point.
+- Consolidate scientific, computational and API/ABI specifications; retain previous contracts and historic evidence. HF1 retained. Source folder named vMAR.GeoAlgSpa for GitHub Desktop; no fabricated Git history or remote publication.
+- Linux Release and ASan/UBSan 11/11 each, installed consumers 2/2, E-linked replay 2/2, Python 29/29. Final macOS/R and SPEC-01 source ratification pending; E macOS/R acceptance reported by researcher. See docs/ACTA_CIERRE_MP_F3.md.
+
+---
+
+# 0.6.0 — MP-F3-E candidato
+
+- Cinco operaciones tipadas de integración SE(3), siete FFI, 107 símbolos; 98 preservados, 116 contratos ABI/tamaño anteriores verificados.
+- Composición, Jacobianos, múltiples tangentes, álgebra espacial compuesta, proximidad y sensibilidad; E19 fixture compartido, E15–E20.
+- Linux: 10/10 por perfil, Python 29/29, 2306 comparaciones y 4 rechazos; consumidor D ejecutado contra E sin recompilación. HF1 integrado, R/macOS E pendientes.
+- Contrato consumidor MP-F4, especificación acumulativa, no publicación remota.
+
+# 0.5.0 — MP-F3-D candidato
+
+- 29 operaciones FFI D; 12 funciones matemáticas y cuatro de transporte; 98 símbolos C23, 82 preservados. Geometría 2D/3D, clasificación y proximidad, interpolación SO/SE/cuaterniones, Jacobianos y sensibilidad múltiple con NA-AD-01.
+- Contrato D ampliado, oráculos E11–E14, benchmark D, adaptadores Python y R registrados. HF1 se incorpora permanentemente, con arranque NAMESPACE y `Status: OK` obligatorio.
+- Linux: 8/8 Release y ASan/UBSan, consumidor instalado 1/1, Python 25/25, 4528 comparaciones D y 5 rechazos. Regresiones A+B+C ejecutadas; R/macOS D pendientes. No publicación remota.
+
+# 0.3.0 — MP-F3-B, candidato funcional (2026-12-08)
+
+- SE2 con siete operaciones tipadas, dos adjuntos SO, cuatro operadores genéricos Lie y cuatro símbolos FFI B. 68 símbolos públicos: 51 preservados, 17 añadidos. Protocolo B de 40 IDs, separado de A.
+- Estabilización SO3 exp y SE3 exp/log; Jacobianos izquierdo/derecho por serie escalada y duplicación usando GEMM NumAlg; dominio angular candidato hasta 2*pi. Sin inversa prometida.
+- Validación Linux real: 6/6 Release y sanitizers, 346 comprobaciones B y 274 A por perfil, 20/20 Python instalado, 4752/4752 GEO-E04–08, 10420/10420 A, 308/308 históricos, consumidor instalado 1/1. NumAlg lock 26/26. R catálogo cotejado estáticamente 40/40; R y macOS B pendientes.
+- Preflight Python y objetivo macOS uniforme. Candidato no publicado, SPEC-01 literal y ratificación de contratos pendientes.
+
+# 0.2.0 — MP-F3-A, candidato funcional (2026-12-08)
+
+- 32 nuevos símbolos matemáticos, 37 operaciones del bloque A junto con cinco capacidades conservadas. Nueve operaciones preliminares B conservadas; 51 símbolos exportados incluidos cinco de transporte.
+- Normalización escalada de vectores y cuaterniones, producto vectorial/exterior con reducciones exactas, tensor diádico y cambios de base 2D/3D; SO2 nativo sobre producto complejo NumAlg NA-AD-01.
+- Hamilton crudo, conjugación e inversa algebraica diferenciados de composición unitaria, conversiones eje-ángulo, SO3, diagnósticos y acción. Se conserva la interfaz histórica y se añade una FFI A experimental con capacidades explícitas.
+- Contraste de 26/26 archivos de construcción NumAlg con commit publicado 695af3e311f42e9b931d9541d01bc447bd61f5cf; fuente sin modificación. Base 0.1.0 44/44. Linux: CTest 5/5 por perfil Release y ASan/UBSan (ambas bibliotecas), 274 comprobaciones específicas por perfil, consumidor C23 instalado 1/1, Python 14/14; GEO-E01–03 10.420 comparaciones (167 rechazos RANGE esperados), 308/308 escenarios de regresión histórica. R catálogo cotejado estáticamente 37/37; R runtime/macOS/R CMD check pendientes.
+- Se retira Colab del producto operacional; ejemplos C23/R/Python. Candidato sin publicación, SPEC-01 literal pendiente, contratos A y ABI no ratificados como finales.
+
+# 0.1.0 — MP-F3, candidato funcional local (2026-12-08)
+
+- SO3, cuaterniones, SE3, exponenciales/logaritmos, adjunto, marcos y API experimental. NumAlg 1.2.0 como dependencia.
+- Linux: 3/3 Release y sanitizers, Python 8/8 y 308/308 escenarios SciPy. R/macOS no ejecutados. Evidencia histórica preservada en `historical/0.1.0/`.
+
+## 0.4.0 — MP-F3-C (candidate)
+- Spatial algebra: motion/force actions, cross operators, inertia construction/check/reframe, momentum, energy, power.
+- Native C protocol with ten operations; 82 public symbols including all 68 previous symbols.
+- R01: Unicode escapes in executable R code; UTF-8 documentation preserved.
+- R02: registered native R adapter, with dynamic binding and independent ABI checks for A/B/C. No duplicate engine; R runtime verification pending.
+- Python license SPDX expression; setuptools>=77 preflight.
+- RStudio direct runner with independent R oracle, no new project or global package install.
+- Linux actual native/installed-consumer/Python/oracle gates completed; macOS and R remain pending.

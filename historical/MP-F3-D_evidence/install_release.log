@@ -1,0 +1,14 @@
+-- Install configuration: "Release"
+-- Installing: /tmp/geod-work.i2B0/reproduction-final/geo-stage/lib/libvmar_geoalgspa.so.0.5.0
+-- Installing: /tmp/geod-work.i2B0/reproduction-final/geo-stage/lib/libvmar_geoalgspa.so.0
+-- Set non-toolchain portion of runtime path of "/tmp/geod-work.i2B0/reproduction-final/geo-stage/lib/libvmar_geoalgspa.so.0.5.0" to "$ORIGIN:/tmp/geod-work.i2B0/reproduction-final/na-stage/lib"
+-- Installing: /tmp/geod-work.i2B0/reproduction-final/geo-stage/lib/libvmar_geoalgspa.so
+-- Installing: /tmp/geod-work.i2B0/reproduction-final/geo-stage/include
+-- Installing: /tmp/geod-work.i2B0/reproduction-final/geo-stage/include/vmar_geoalgspa
+-- Installing: /tmp/geod-work.i2B0/reproduction-final/geo-stage/include/vmar_geoalgspa/geometry.h
+-- Installing: /tmp/geod-work.i2B0/reproduction-final/geo-stage/include/vmar_geoalgspa/spatial.h
+-- Installing: /tmp/geod-work.i2B0/reproduction-final/geo-stage/include/vmar_geoalgspa/geoalgspa.h
+-- Installing: /tmp/geod-work.i2B0/reproduction-final/geo-stage/lib/cmake/vmar_geoalgspa/vmar_geoalgspaTargets.cmake
+-- Installing: /tmp/geod-work.i2B0/reproduction-final/geo-stage/lib/cmake/vmar_geoalgspa/vmar_geoalgspaTargets-release.cmake
+-- Installing: /tmp/geod-work.i2B0/reproduction-final/geo-stage/lib/cmake/vmar_geoalgspa/vmar_geoalgspaConfig.cmake
+-- Installing: /tmp/geod-work.i2B0/reproduction-final/geo-stage/lib/cmake/vmar_geoalgspa/vmar_geoalgspaConfigVersion.cmake

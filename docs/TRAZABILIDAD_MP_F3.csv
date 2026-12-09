@@ -1,0 +1,24 @@
+ID_reconstruido_D04,requisito,propiedad,estrategia,API,evidencia,estado_1_0_Linux,estado_1_0_macOS_R
+C-001,Vectores generales,NumAlg,Delegado; normalización 2D/3D,vec2_unit; vec3_unit,E01 F04,PASS alcance documentado,PENDIENTE Final
+C-002,Matrices,NumAlg,Delegado; matrices especializadas,tensor2_reframe; tensor3_reframe; so3_compose,E01 E02,PASS alcance documentado,PENDIENTE Final
+C-003,Álgebra lineal,NumAlg,Delegado; composición especializada,GEMM/GEMV; dot,E01 E16 F10,PASS alcance documentado,PENDIENTE Final
+C-004,Productos internos y externos,NumAlg + GeoAlgSpa,Especialización,vec2_wedge; vec3_cross; tensor*_outer,E01,PASS alcance documentado,PENDIENTE Final
+C-005,Normas,NumAlg + GeoAlgSpa,Delegado y escalamiento,vec*_unit; quat_normalize,E01 E03 F04,PASS alcance documentado,PENDIENTE Final
+C-006,Proyecciones,NumAlg + GeoAlgSpa,Especializada,vec*_project; projection; projection_jacobian,E01 E11 E13 F05,PASS alcance documentado,PENDIENTE Final
+C-007,Determinantes,NumAlg + GeoAlgSpa,General delegado; orientacional específico,so3_diagnostics; so2_from_matrix,E02 E03,PASS alcance documentado,PENDIENTE Final
+C-008,Sistemas lineales,NumAlg,Disponible en dependencia; no solver propio,vmar_nab_lu_solve,lock NumAlg; no revalidar F2,DELEGADO lock (sin nueva prueba F2),PENDIENTE Final
+C-009,Factorizaciones,NumAlg,Disponible en dependencia; no factorizador propio,LU/QR/Cholesky/SVD,lock NumAlg; no revalidar F2,DELEGADO lock (sin nueva prueba F2),PENDIENTE Final
+C-010,Pseudoinversas,NumAlg,Disponible en dependencia; no pinv propio,vmar_nac_pinv,lock NumAlg; no revalidar F2,DELEGADO lock (sin nueva prueba F2),PENDIENTE Final
+C-011,Tensores segundo orden,GeoAlgSpa,Especialización,tensor*_outer; tensor*_reframe,E01,PASS alcance documentado,PENDIENTE Final
+C-012,Cuaterniones,GeoAlgSpa,Operaciones algebraicas y orientacionales,quat_*; quat_interpolate,E03 E14 F01,PASS alcance documentado,PENDIENTE Final
+C-013,SO(2)/SO(3),GeoAlgSpa,Rotaciones y validación,so2_*; so3_*; rotation_check,E02 E04 E05 E14 F01,PASS alcance documentado,PENDIENTE Final
+C-014,SE(2)/SE(3),GeoAlgSpa,Poses; transformaciones; interpolación,se2_*; se3_*; interpolate; chain_compose,E05 E06 E14 E15 F01 F06,PASS alcance documentado,PENDIENTE Final
+C-015,Álgebras de Lie,GeoAlgSpa,"Hat, vee, ad, Jacobianos",lie_hat; lie_vee; lie_ad; lie_jacobian,E05 E08 F02,PASS alcance documentado,PENDIENTE Final
+C-016,Exponenciales y logaritmos,GeoAlgSpa,Rama principal y sensibilidades,SO/SE exp/log; lie_jacobian,E05 E08 F01 F02,PASS alcance documentado,PENDIENTE Final
+C-017,Adjuntos,GeoAlgSpa,Adjunto y composición,SO/SE adjoint; chain_jacobian,E08 E16 F06 F10,PASS alcance documentado,PENDIENTE Final
+C-018,Marcos,GeoAlgSpa,IDs y continuidad,SE2/SE3 compose; inverse; chain_compose,E07 E15 E20 F10,PASS alcance documentado,PENDIENTE Final
+C-019,Velocidades espaciales,GeoAlgSpa,Angular-lineal; transformaciones y productos,spatial_motion; spatial_cross_motion; chain_spatial,E09 E17,PASS alcance documentado,PENDIENTE Final
+C-020,Fuerzas y momentos,GeoAlgSpa,Dualidad; potencia,spatial_force; spatial_cross_force; spatial_power,E09 E17,PASS alcance documentado,PENDIENTE Final
+C-021,Inercias espaciales,GeoAlgSpa,"Consistencia física, energía, cambio de marco",spatial_inertia; inertia_check; inertia_reframe; momentum; energy,E10 E17 F03,PASS alcance documentado,PENDIENTE Final
+C-022,Primitivas geométricas,GeoAlgSpa,"Cartesiano 2/3D; línea, segmento, plano",geometry.h; projection,E11 E12 F04 F05,PASS alcance documentado,PENDIENTE Final
+C-023,Distancias e intersecciones,GeoAlgSpa,Proximidad y clasificación aproximada,projection; lines; segments2; segment_pair; planes; line_plane; chain_proximity,E11 E12 E18 F04 F05,PASS alcance documentado,PENDIENTE Final

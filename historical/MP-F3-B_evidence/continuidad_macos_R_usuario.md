@@ -1,0 +1,3 @@
+# Continuidad aportada por el investigador, 08/12/2026
+
+Registros compartidos en conversación: NumAlg source lock 26/26; CTest Release 6/6 y sanitizers 6/6; consumidor C23 externo PASS; ejemplos R y testthat OK. R CMD check: 2 WARNINGs (non-ASCII in R/fundamentos.R, R/geoalgspa.R, R/lie.R; foreign function calls .C a vmar_geo_a_bridge, vmar_geo_b_bridge, vmar_geo_bridge desde dylib no declarada). Contrastes R–C23: producto vectorial 0; SE2 exp/log 2.220446e-16; exp SE2 3.330669e-16; identidad adjunta 4.440892e-16; Jl/Jr 0; tolerancia 1e-12, seis PASS. El investigador aprobó continuidad C, no cierre formal del paquete R. Esta nota es transcripción sintética, no copia de los logs originales.

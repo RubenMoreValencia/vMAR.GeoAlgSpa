@@ -1,0 +1,98 @@
+Internal ctest changing into directory: /tmp/geoe/repro_final/geo-sanitizers
+UpdateCTestConfiguration  from :/tmp/geoe/repro_final/geo-sanitizers/DartConfiguration.tcl
+Parse Config file:/tmp/geoe/repro_final/geo-sanitizers/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/tmp/geoe/repro_final/geo-sanitizers/DartConfiguration.tcl
+Parse Config file:/tmp/geoe/repro_final/geo-sanitizers/DartConfiguration.tcl
+Test project /tmp/geoe/repro_final/geo-sanitizers
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+      Start  1: geo_integration
+
+1: Test command: /tmp/geoe/repro_final/geo-sanitizers/geo_integration
+1: Working Directory: /tmp/geoe/repro_final/geo-sanitizers
+1: Test timeout computed to be: 1500
+1: GEO integration: 225 checks PASS
+ 1/10 Test  #1: geo_integration ..................   Passed    0.02 sec
+test 2
+      Start  2: geo_parity
+
+2: Test command: /tmp/geoe/repro_final/geo-sanitizers/geo_parity "/tmp/geoe/vMAR.GeoAlgSpa_MP-F3-E_0.6.0/bindings/R/inst/extdata/e19_fixture.txt"
+2: Working Directory: /tmp/geoe/repro_final/geo-sanitizers
+2: Test timeout computed to be: 1500
+2: E19 shared fixture: 7/7 PASS
+ 2/10 Test  #2: geo_parity .......................   Passed    0.01 sec
+test 3
+      Start  3: geo_geometry
+
+3: Test command: /tmp/geoe/repro_final/geo-sanitizers/geo_geometry
+3: Working Directory: /tmp/geoe/repro_final/geo-sanitizers
+3: Test timeout computed to be: 1500
+3: MP-F3-D native checks: 98 PASS
+ 3/10 Test  #3: geo_geometry .....................   Passed    0.01 sec
+test 4
+      Start  4: geo_spatial
+
+4: Test command: /tmp/geoe/repro_final/geo-sanitizers/geo_spatial
+4: Working Directory: /tmp/geoe/repro_final/geo-sanitizers
+4: Test timeout computed to be: 1500
+4: geo_spatial PASS
+ 4/10 Test  #4: geo_spatial ......................   Passed    0.01 sec
+test 5
+      Start  5: geo_lie
+
+5: Test command: /tmp/geoe/repro_final/geo-sanitizers/geo_lie
+5: Working Directory: /tmp/geoe/repro_final/geo-sanitizers
+5: Test timeout computed to be: 1500
+5: geo_lie PASS checks=346 groups=4 ffi_operations=40
+ 5/10 Test  #5: geo_lie ..........................   Passed    0.02 sec
+test 6
+      Start  6: geo_contracts
+
+6: Test command: /tmp/geoe/repro_final/geo-sanitizers/geo_contracts
+6: Working Directory: /tmp/geoe/repro_final/geo-sanitizers
+6: Test timeout computed to be: 1500
+6: geo_contracts PASS
+ 6/10 Test  #6: geo_contracts ....................   Passed    0.01 sec
+test 7
+      Start  7: geo_random
+
+7: Test command: /tmp/geoe/repro_final/geo-sanitizers/geo_random
+7: Working Directory: /tmp/geoe/repro_final/geo-sanitizers
+7: Test timeout computed to be: 1500
+7: geo_random PASS trials=300 max_roundtrip=8.8817841970012523e-16
+ 7/10 Test  #7: geo_random .......................   Passed    0.13 sec
+test 8
+      Start  8: geo_fundamentals
+
+8: Test command: /tmp/geoe/repro_final/geo-sanitizers/geo_fundamentals
+8: Working Directory: /tmp/geoe/repro_final/geo-sanitizers
+8: Test timeout computed to be: 1500
+8: geo_fundamentals PASS checks=274 operations=37
+ 8/10 Test  #8: geo_fundamentals .................   Passed    0.01 sec
+test 9
+      Start  9: geo_a_consumer
+
+9: Test command: /tmp/geoe/repro_final/geo-sanitizers/geo_a_consumer
+9: Working Directory: /tmp/geoe/repro_final/geo-sanitizers
+9: Test timeout computed to be: 1500
+9: cross = [0, 0, 1]
+9: rot2 = [-0.49999999999999972, 0.86602540378443882]
+9: rot3 = [2.2204460492503131e-16, 1, 0]
+ 9/10 Test  #9: geo_a_consumer ...................   Passed    0.01 sec
+test 10
+      Start 10: geo_example
+
+10: Test command: /tmp/geoe/repro_final/geo-sanitizers/geo_example
+10: Working Directory: /tmp/geoe/repro_final/geo-sanitizers
+10: Test timeout computed to be: 1500
+10: T_10_20(1,2,3) = (0.877582562, 2.479425539, 3.000000000)
+10/10 Test #10: geo_example ......................   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 10
+
+Total Test time (real) =   0.23 sec

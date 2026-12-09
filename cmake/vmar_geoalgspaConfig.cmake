@@ -1,0 +1,3 @@
+include(CMakeFindDependencyMacro)
+find_dependency(vmar_numalg CONFIG REQUIRED)
+include("${CMAKE_CURRENT_LIST_DIR}/vmar_geoalgspaTargets.cmake")

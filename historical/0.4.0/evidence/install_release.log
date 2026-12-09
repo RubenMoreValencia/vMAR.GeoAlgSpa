@@ -1,0 +1,13 @@
+-- Install configuration: "Release"
+-- Installing: /tmp/geoc_final/geo-stage/lib/libvmar_geoalgspa.so.0.4.0
+-- Installing: /tmp/geoc_final/geo-stage/lib/libvmar_geoalgspa.so.0
+-- Set non-toolchain portion of runtime path of "/tmp/geoc_final/geo-stage/lib/libvmar_geoalgspa.so.0.4.0" to "$ORIGIN:/tmp/geoc_final/na-stage/lib"
+-- Installing: /tmp/geoc_final/geo-stage/lib/libvmar_geoalgspa.so
+-- Installing: /tmp/geoc_final/geo-stage/include
+-- Installing: /tmp/geoc_final/geo-stage/include/vmar_geoalgspa
+-- Installing: /tmp/geoc_final/geo-stage/include/vmar_geoalgspa/spatial.h
+-- Installing: /tmp/geoc_final/geo-stage/include/vmar_geoalgspa/geoalgspa.h
+-- Installing: /tmp/geoc_final/geo-stage/lib/cmake/vmar_geoalgspa/vmar_geoalgspaTargets.cmake
+-- Installing: /tmp/geoc_final/geo-stage/lib/cmake/vmar_geoalgspa/vmar_geoalgspaTargets-release.cmake
+-- Installing: /tmp/geoc_final/geo-stage/lib/cmake/vmar_geoalgspa/vmar_geoalgspaConfig.cmake
+-- Installing: /tmp/geoc_final/geo-stage/lib/cmake/vmar_geoalgspa/vmar_geoalgspaConfigVersion.cmake

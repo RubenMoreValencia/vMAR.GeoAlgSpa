@@ -1,0 +1,3 @@
+# MP-F3-C HF1 — registro de aceptación aportado por el investigador
+
+08/12/2026, macOS Sequoia 15.7.9, Apple clang 17.0.0. El usuario reportó `estado=0`, `Status: OK`, `R CMD check Status: OK (sin manual PDF)`; controles ASCII y foreign function calls OK, código compilado OK, ejemplos y testthat OK. También reportó registro de las cuatro rutinas .C y geo_bind .Call del candidato C, y potencia 56 mediante namespace, además de 768/768 contrastes espaciales R–C23. Es evidencia de la ejecución local comunicada por el usuario, no una nueva ejecución Linux ni validación de 0.5.0. Se integra el script HF1 sin eliminar NAMESPACE antes de roxygen2.

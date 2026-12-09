@@ -1,0 +1,12 @@
+WARNING: The directory '/home/oai/.cache/pip' or its parent directory is not owned or is not writable by the current user. The cache has been disabled. Check the permissions and owner of that directory. If executing pip with sudo, you should use sudo's -H flag.
+Processing /tmp/geo-final.3UdZpn/python-source
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Building wheels for collected packages: vmar-geoalgspa
+  Building wheel for vmar-geoalgspa (pyproject.toml): started
+  Building wheel for vmar-geoalgspa (pyproject.toml): finished with status 'done'
+  Created wheel for vmar-geoalgspa: filename=vmar_geoalgspa-1.0.0-py3-none-any.whl size=6170 sha256=fc5807b6de4b2cf61bfea9ecda219a78ecc894f7357fe40c406b910f6a563a63
+  Stored in directory: /tmp/pip-ephem-wheel-cache-maq95jji/wheels/16/28/2a/841d5d0dbf0f7627bbaf97ddcaa235c96837fac6d8b95bbc0b
+Successfully built vmar-geoalgspa
+Installing collected packages: vmar-geoalgspa
+Successfully installed vmar-geoalgspa-1.0.0

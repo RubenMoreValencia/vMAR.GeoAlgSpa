@@ -1,0 +1,74 @@
+Internal ctest changing into directory: /tmp/geoc_final/geo-sanitizers
+UpdateCTestConfiguration  from :/tmp/geoc_final/geo-sanitizers/DartConfiguration.tcl
+Parse Config file:/tmp/geoc_final/geo-sanitizers/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/tmp/geoc_final/geo-sanitizers/DartConfiguration.tcl
+Parse Config file:/tmp/geoc_final/geo-sanitizers/DartConfiguration.tcl
+Test project /tmp/geoc_final/geo-sanitizers
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: geo_spatial
+
+1: Test command: /tmp/geoc_final/geo-sanitizers/geo_spatial
+1: Working Directory: /tmp/geoc_final/geo-sanitizers
+1: Test timeout computed to be: 1500
+1: geo_spatial PASS
+1/7 Test #1: geo_spatial ......................   Passed    0.01 sec
+test 2
+    Start 2: geo_lie
+
+2: Test command: /tmp/geoc_final/geo-sanitizers/geo_lie
+2: Working Directory: /tmp/geoc_final/geo-sanitizers
+2: Test timeout computed to be: 1500
+2: geo_lie PASS checks=346 groups=4 ffi_operations=40
+2/7 Test #2: geo_lie ..........................   Passed    0.02 sec
+test 3
+    Start 3: geo_contracts
+
+3: Test command: /tmp/geoc_final/geo-sanitizers/geo_contracts
+3: Working Directory: /tmp/geoc_final/geo-sanitizers
+3: Test timeout computed to be: 1500
+3: geo_contracts PASS
+3/7 Test #3: geo_contracts ....................   Passed    0.01 sec
+test 4
+    Start 4: geo_random
+
+4: Test command: /tmp/geoc_final/geo-sanitizers/geo_random
+4: Working Directory: /tmp/geoc_final/geo-sanitizers
+4: Test timeout computed to be: 1500
+4: geo_random PASS trials=300 max_roundtrip=8.8817841970012523e-16
+4/7 Test #4: geo_random .......................   Passed    0.13 sec
+test 5
+    Start 5: geo_fundamentals
+
+5: Test command: /tmp/geoc_final/geo-sanitizers/geo_fundamentals
+5: Working Directory: /tmp/geoc_final/geo-sanitizers
+5: Test timeout computed to be: 1500
+5: geo_fundamentals PASS checks=274 operations=37
+5/7 Test #5: geo_fundamentals .................   Passed    0.01 sec
+test 6
+    Start 6: geo_a_consumer
+
+6: Test command: /tmp/geoc_final/geo-sanitizers/geo_a_consumer
+6: Working Directory: /tmp/geoc_final/geo-sanitizers
+6: Test timeout computed to be: 1500
+6: cross = [0, 0, 1]
+6: rot2 = [-0.49999999999999972, 0.86602540378443882]
+6: rot3 = [2.2204460492503131e-16, 1, 0]
+6/7 Test #6: geo_a_consumer ...................   Passed    0.01 sec
+test 7
+    Start 7: geo_example
+
+7: Test command: /tmp/geoc_final/geo-sanitizers/geo_example
+7: Working Directory: /tmp/geoc_final/geo-sanitizers
+7: Test timeout computed to be: 1500
+7: T_10_20(1,2,3) = (0.877582562, 2.479425539, 3.000000000)
+7/7 Test #7: geo_example ......................   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 7
+
+Total Test time (real) =   0.19 sec

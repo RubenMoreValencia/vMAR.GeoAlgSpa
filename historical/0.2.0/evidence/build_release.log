@@ -1,0 +1,39 @@
+[ 13%] Building C object CMakeFiles/vmar_geoalgspa.dir/src/geoalgspa.c.o
+[ 13%] Building C object CMakeFiles/vmar_geoalgspa.dir/src/fundamentals_bridge.c.o
+[ 20%] Building C object CMakeFiles/vmar_geoalgspa.dir/src/bridge.c.o
+[ 26%] Building C object CMakeFiles/vmar_geoalgspa.dir/src/fundamentals.c.o
+[ 33%] Linking C shared library libvmar_geoalgspa.so
+[ 33%] Built target vmar_geoalgspa
+[ 40%] Building C object CMakeFiles/geo_random.dir/tests/geo_random.c.o
+[ 46%] Building C object CMakeFiles/geo_fundamentals.dir/tests/geo_fundamentals.c.o
+[ 53%] Building C object CMakeFiles/geo_contracts.dir/tests/geo_contracts.c.o
+[ 60%] Building C object CMakeFiles/geo_a_consumer.dir/examples/fundamentals.c.o
+[ 66%] Linking C executable geo_random
+[ 73%] Linking C executable geo_a_consumer
+[ 80%] Linking C executable geo_contracts
+[ 80%] Built target geo_a_consumer
+[ 80%] Built target geo_random
+[ 86%] Building C object CMakeFiles/geo_example.dir/examples/consumer.c.o
+[ 86%] Built target geo_contracts
+[ 93%] Linking C executable geo_example
+[100%] Linking C executable geo_fundamentals
+[100%] Built target geo_example
+[100%] Built target geo_fundamentals
+gmake[2]: Warning: File '/mnt/data/_mpf3a_work/na-stage/include/vmar_numalg/differential.h' has modification time 4976 s in the future
+[  6%] Building C object CMakeFiles/vmar_geoalgspa.dir/src/fundamentals.c.o
+[ 13%] Building C object CMakeFiles/vmar_geoalgspa.dir/src/geoalgspa.c.o
+[ 20%] Building C object CMakeFiles/vmar_geoalgspa.dir/src/fundamentals_bridge.c.o
+[ 26%] Linking C shared library libvmar_geoalgspa.so
+gmake[2]: warning:  Clock skew detected.  Your build may be incomplete.
+[ 33%] Built target vmar_geoalgspa
+[ 40%] Linking C executable geo_random
+[ 46%] Linking C executable geo_contracts
+[ 53%] Building C object CMakeFiles/geo_fundamentals.dir/tests/geo_fundamentals.c.o
+[ 60%] Linking C executable geo_a_consumer
+[ 66%] Built target geo_contracts
+[ 73%] Built target geo_random
+[ 80%] Built target geo_a_consumer
+[ 86%] Linking C executable geo_example
+[ 93%] Built target geo_example
+[100%] Linking C executable geo_fundamentals
+[100%] Built target geo_fundamentals

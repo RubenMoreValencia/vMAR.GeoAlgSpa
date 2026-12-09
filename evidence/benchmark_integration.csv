@@ -1,0 +1,17 @@
+operation,chain_length,directions,iterations,ns_per_call
+compose,1,0,500,4942.502
+jacobian,1,0,500,19676.624
+tangents,1,1,500,15152.652
+tangents,1,16,100,80404.150
+compose,3,0,500,17553.928
+jacobian,3,0,500,45253.468
+tangents,3,1,500,38778.340
+tangents,3,16,100,121205.480
+compose,8,0,500,51456.608
+jacobian,8,0,500,113291.058
+tangents,8,1,500,98306.914
+tangents,8,16,100,203001.660
+compose,16,0,500,107741.166
+jacobian,16,0,500,226173.792
+tangents,16,1,500,181950.242
+tangents,16,16,100,355025.670

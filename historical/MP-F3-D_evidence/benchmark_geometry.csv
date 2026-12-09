@@ -1,0 +1,6 @@
+operation,directions,iterations,ns_per_call
+project_line3,0,20000,3494.230
+point_tangents,1,2000,9958.927
+point_tangents,3,2000,17710.630
+point_tangents,6,2000,29704.481
+point_tangents,16,2000,67503.214

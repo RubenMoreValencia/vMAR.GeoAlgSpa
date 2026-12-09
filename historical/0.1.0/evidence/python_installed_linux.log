@@ -1,0 +1,13 @@
+test_adjoint_structure (test_native.NativeTests.test_adjoint_structure) ... ok
+test_frame_compose_inverse (test_native.NativeTests.test_frame_compose_inverse) ... ok
+test_incompatible_frame_rejected (test_native.NativeTests.test_incompatible_frame_rejected) ... ok
+test_quaternion_matrix_analytical (test_native.NativeTests.test_quaternion_matrix_analytical) ... ok
+test_quaternion_product (test_native.NativeTests.test_quaternion_product) ... ok
+test_rotation_z_analytical (test_native.NativeTests.test_rotation_z_analytical) ... ok
+test_se3_roundtrip (test_native.NativeTests.test_se3_roundtrip) ... ok
+test_so3_roundtrip (test_native.NativeTests.test_so3_roundtrip) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.001s
+
+OK

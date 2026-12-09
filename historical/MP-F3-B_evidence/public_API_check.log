@@ -1,0 +1,22 @@
+Base 0.2.0 symbols: 51
+Candidate 0.3.0 symbols: 68
+Removed symbols:
+Added symbols:
+vmar_geo_b_abi
+vmar_geo_b_bridge
+vmar_geo_b_eval
+vmar_geo_b_sizes
+vmar_geo_lie_ad
+vmar_geo_lie_hat
+vmar_geo_lie_jacobian
+vmar_geo_lie_vee
+vmar_geo_se2_adjoint
+vmar_geo_se2_apply
+vmar_geo_se2_compose
+vmar_geo_se2_exp
+vmar_geo_se2_identity
+vmar_geo_se2_inverse
+vmar_geo_se2_log
+vmar_geo_so2_adjoint
+vmar_geo_so3_adjoint
+Public-symbol regression PASS

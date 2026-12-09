@@ -1,0 +1,13 @@
+id,capacidad,contrato,implementacion,experimento,evidencia_linux,estado_R_macOS
+E01,Integracion A+B+C+D,CT05 CT06,integration.c,GEO-E15 E16 E17 E18,oracle_integration.json,PENDIENTE
+E02,API ABI,CT09,integration.h verificar_api_anterior.py,ABI,API_compatibility.log ABI_binary_D_to_E.log,PENDIENTE
+E03,Interoperabilidad,CT10,adapter.c core.py integracion.R,GEO-E19,ctest_release.log python_installed.log,PENDIENTE
+E04,Composicion y marcos,CT05,vmar_geo_chain_compose,GEO-E15,oracle_integration.json,PENDIENTE
+E05,Sensibilidad compuesta,CT06 NA-AD-01,vmar_geo_chain_tangents vmar_geo_chain_jacobian,GEO-E16,oracle_integration.json,PENDIENTE
+E06,Consistencia espacial,CT06,vmar_geo_chain_spatial,GEO-E17,oracle_integration.json,PENDIENTE
+E07,Fronteras y proximidad,CT05 CT09,vmar_geo_chain_proximity geo_integration.c,GEO-E18 E20,oracle_integration.json ctest_release.log,PENDIENTE
+E08,Rendimiento,CT09,bench_integration.c,GEO-E20,benchmark_integration.csv,PENDIENTE
+E09,Consumo independiente,CT09,examples/installed_consumer,GEO-E19,external_consumer.log,PENDIENTE
+E10,Especificacion acumulativa,MP-RG-001/002/003,CONTRATO_MP_F3_E.md,revision,source_preservation.log,PENDIENTE
+E11,Validacion multiplataforma,CT10,validar_mpf3e.sh run_in_RStudio_MP_F3_E.R,gates,reproduction.log,PENDIENTE
+E12,Preparacion distribucion,CT09,SHA256SUMS,integridad,manifest,PENDIENTE

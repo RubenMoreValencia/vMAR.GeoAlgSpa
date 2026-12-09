@@ -1,0 +1,12 @@
+-- Install configuration: "Release"
+-- Installing: /mnt/data/_mpf3a_work/geo-stage/lib/libvmar_geoalgspa.so.0.2.0
+-- Installing: /mnt/data/_mpf3a_work/geo-stage/lib/libvmar_geoalgspa.so.0
+-- Set non-toolchain portion of runtime path of "/mnt/data/_mpf3a_work/geo-stage/lib/libvmar_geoalgspa.so.0.2.0" to "$ORIGIN:/mnt/data/_mpf3a_work/na-stage/lib"
+-- Installing: /mnt/data/_mpf3a_work/geo-stage/lib/libvmar_geoalgspa.so
+-- Installing: /mnt/data/_mpf3a_work/geo-stage/include
+-- Installing: /mnt/data/_mpf3a_work/geo-stage/include/vmar_geoalgspa
+-- Installing: /mnt/data/_mpf3a_work/geo-stage/include/vmar_geoalgspa/geoalgspa.h
+-- Installing: /mnt/data/_mpf3a_work/geo-stage/lib/cmake/vmar_geoalgspa/vmar_geoalgspaTargets.cmake
+-- Installing: /mnt/data/_mpf3a_work/geo-stage/lib/cmake/vmar_geoalgspa/vmar_geoalgspaTargets-release.cmake
+-- Installing: /mnt/data/_mpf3a_work/geo-stage/lib/cmake/vmar_geoalgspa/vmar_geoalgspaConfig.cmake
+-- Installing: /mnt/data/_mpf3a_work/geo-stage/lib/cmake/vmar_geoalgspa/vmar_geoalgspaConfigVersion.cmake

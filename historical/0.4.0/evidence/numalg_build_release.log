@@ -1,0 +1,16 @@
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/geoc_final/na-release
+-- Configuring done (0.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/geoc_final/na-release
+gmake[3]: Warning: File '/mnt/data/_mpf3a_work/numalg-src/vMAR.NumAlg/src/linear.c' has modification time 444 s in the future
+[ 28%] Building C object CMakeFiles/vmar_numalg.dir/src/spectral.c.o
+[ 28%] Building C object CMakeFiles/vmar_numalg.dir/src/exact.c.o
+[ 57%] Building C object CMakeFiles/vmar_numalg.dir/src/linear.c.o
+[ 57%] Building C object CMakeFiles/vmar_numalg.dir/src/numalg.c.o
+[ 71%] Building C object CMakeFiles/vmar_numalg.dir/src/ffi.c.o
+[ 85%] Building C object CMakeFiles/vmar_numalg.dir/src/differential.c.o
+[100%] Linking C shared library libvmar_numalg.so
+gmake[3]: warning:  Clock skew detected.  Your build may be incomplete.
+[100%] Built target vmar_numalg

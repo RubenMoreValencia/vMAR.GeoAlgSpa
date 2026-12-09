@@ -1,0 +1,11 @@
+id;capacidad;requisito;reutilizacion;simbolos_o_interfaz;evidencia;estado
+B01;SO2;C-013;A y NumAlg NA-AD-01;so2_from_angle/to_angle/compose/inverse/apply;GEO-E04/E05/E08;PASS Linux
+B02;SO3;C-013;A y GEMM NumAlg;so3_exp/log/compose/inverse;GEO-E04/E05/E08;PASS Linux
+B03;SE2;C-014;SO2 y GEMV NumAlg;se2_identity/compose/inverse/apply/exp/log/adjoint;GEO-E05/E06/E07/E08;PASS Linux
+B04;SE3;C-014;A y GEMM/GEMV NumAlg;se3_exp/log/compose/inverse/apply;GEO-E05/E06/E07/E08;PASS Linux
+B05;Álgebras de Lie;C-015;skew y productos de NumAlg;lie_hat/vee/ad;GEO-E05/E08;PASS Linux
+B06;Hat y vee;C-015;skew3;lie_hat/vee;GEO-E05 geo_lie;PASS Linux
+B07;Exponencial y logaritmo;C-016;fórmulas geométricas y GEMV;SO/SE exp/log;GEO-E05;PASS Linux
+B08;Adjuntos;C-017;SO/SE y NumAlg;so2/so3/se2/se3_adjoint y lie_ad;GEO-E08;PASS Linux
+B09;Marcos;C-018;contratos A y CT05;SE2/SE3 compose/inverse/apply;GEO-E07 geo_lie;PASS Linux
+B10;Jacobianos;C-015/C-016;GEMM NumAlg;lie_jacobian;GEO-E08;PASS Linux dominio angular 2*pi

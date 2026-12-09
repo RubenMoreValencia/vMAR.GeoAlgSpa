@@ -1,0 +1,6 @@
+[ 50%] Building C object CMakeFiles/geoalgspa_external.dir/main.c.o
+[ 50%] Building C object CMakeFiles/geoalgspa_mpf4_preflight.dir/mpf4_preflight.c.o
+[ 75%] Linking C executable geoalgspa_external
+[ 75%] Built target geoalgspa_external
+[100%] Linking C executable geoalgspa_mpf4_preflight
+[100%] Built target geoalgspa_mpf4_preflight

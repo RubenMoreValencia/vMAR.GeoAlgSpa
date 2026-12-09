@@ -1,0 +1,23 @@
+Internal ctest changing into directory: /tmp/vmar-geob-full-030/external-build
+UpdateCTestConfiguration  from :/tmp/vmar-geob-full-030/external-build/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/tmp/vmar-geob-full-030/external-build/DartConfiguration.tcl
+Test project /tmp/vmar-geob-full-030/external-build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: installed_external
+
+1: Test command: /tmp/vmar-geob-full-030/external-build/geoalgspa_external
+1: Working Directory: /tmp/vmar-geob-full-030/external-build
+1: Test timeout computed to be: 10000000
+1: Installed C23 consumer PASS: NumAlg norm=1; SO2=(6.123233995736766e-17,1); Hamilton=(-60,12,30,24)
+1: Installed MP-F3-B C23 consumer PASS: SE2 identity and Lie Jacobian
+1/1 Test #1: installed_external ...............   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.00 sec

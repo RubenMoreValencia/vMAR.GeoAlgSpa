@@ -1,0 +1,11 @@
+Evidencias de reproducción: /mnt/data/_mpf3a_work/replay/evidence
+NUMALG SOURCE LOCK: 26/26 PASS
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =   0.02 sec
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =   0.16 sec
+MP-F3-A: gates C23 Release, ASan/UBSan, consumidor instalado, Python y oráculos completados.
+Biblioteca: /mnt/data/_mpf3a_work/replay/geo-stage/lib/libvmar_geoalgspa.so
+Evidencias: /mnt/data/_mpf3a_work/replay/evidence

@@ -1,0 +1,5 @@
+	linux-vdso.so.1 (0x00007f9b39aa8000)
+	libvmar_numalg.so => /mnt/data/_mpf3a_work/na-stage/lib/libvmar_numalg.so (0x00007f9b39a64000)
+	libm.so.6 => /lib/x86_64-linux-gnu/libm.so.6 (0x00007f9b39963000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x00007f9b3976f000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007f9b39aaa000)

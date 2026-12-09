@@ -1,0 +1,11 @@
+Evidencias de reproducción: /tmp/geoe/repro_final/evidence
+NUMALG SOURCE LOCK: 26/26 PASS
+100% tests passed, 0 tests failed out of 10
+
+Total Test time (real) =   0.03 sec
+100% tests passed, 0 tests failed out of 10
+
+Total Test time (real) =   0.23 sec
+MP-F3-E: gates C23 Release, ASan/UBSan, consumidor instalado, Python y oráculos completados.
+Biblioteca: /tmp/geoe/repro_final/geo-stage/lib/libvmar_geoalgspa.so
+Evidencias: /tmp/geoe/repro_final/evidence

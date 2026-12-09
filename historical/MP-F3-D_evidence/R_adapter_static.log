@@ -1,0 +1,4 @@
+R/Python/C D catalog names and dimensions: 29/29 PASS
+Executable R source ASCII: PASS (UTF-8 comments and docs preserved)
+Registered namespace and HF1 retained: PASS (static)
+R executable unavailable: installation, testthat, roxygen2 and R CMD check 0.5.0 NOT RUN.

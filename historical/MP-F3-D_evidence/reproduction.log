@@ -1,0 +1,11 @@
+Evidencias de reproducción: /tmp/geod-work.i2B0/reproduction-final/evidence
+NUMALG SOURCE LOCK: 26/26 PASS
+100% tests passed, 0 tests failed out of 8
+
+Total Test time (real) =   0.04 sec
+100% tests passed, 0 tests failed out of 8
+
+Total Test time (real) =   0.32 sec
+MP-F3-D: gates C23 Release, ASan/UBSan, consumidor instalado, Python y oráculos completados.
+Biblioteca: /tmp/geod-work.i2B0/reproduction-final/geo-stage/lib/libvmar_geoalgspa.so
+Evidencias: /tmp/geod-work.i2B0/reproduction-final/evidence

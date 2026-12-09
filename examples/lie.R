@@ -1,0 +1,8 @@
+library(vmar.geoalgspa)
+geo_abrir()
+xi <- c(.3,1,2)
+pose <- geo_lie("se2_exp",xi,c(1,2))
+print(pose)
+print(geo_lie("se2_log",pose))
+print(matrix(geo_lie("se2_jl",xi),3L,byrow=TRUE))
+print(matrix(geo_lie("se2_adjoint",pose),3L,byrow=TRUE))

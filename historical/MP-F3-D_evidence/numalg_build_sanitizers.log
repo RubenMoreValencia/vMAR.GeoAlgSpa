@@ -1,0 +1,8 @@
+[ 14%] Building C object CMakeFiles/vmar_numalg.dir/src/numalg.c.o
+[ 28%] Building C object CMakeFiles/vmar_numalg.dir/src/exact.c.o
+[ 57%] Building C object CMakeFiles/vmar_numalg.dir/src/linear.c.o
+[ 57%] Building C object CMakeFiles/vmar_numalg.dir/src/ffi.c.o
+[ 71%] Building C object CMakeFiles/vmar_numalg.dir/src/spectral.c.o
+[ 85%] Building C object CMakeFiles/vmar_numalg.dir/src/differential.c.o
+[100%] Linking C shared library libvmar_numalg.so
+[100%] Built target vmar_numalg

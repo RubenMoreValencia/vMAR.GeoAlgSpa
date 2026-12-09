@@ -1,0 +1,58 @@
+Internal ctest changing into directory: /mnt/data/_mpf3a_work/geo-sanitize
+UpdateCTestConfiguration  from :/mnt/data/_mpf3a_work/geo-sanitize/DartConfiguration.tcl
+Parse Config file:/mnt/data/_mpf3a_work/geo-sanitize/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/mnt/data/_mpf3a_work/geo-sanitize/DartConfiguration.tcl
+Parse Config file:/mnt/data/_mpf3a_work/geo-sanitize/DartConfiguration.tcl
+Test project /mnt/data/_mpf3a_work/geo-sanitize
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: geo_contracts
+
+1: Test command: /mnt/data/_mpf3a_work/geo-sanitize/geo_contracts
+1: Working Directory: /mnt/data/_mpf3a_work/geo-sanitize
+1: Test timeout computed to be: 1500
+1: geo_contracts PASS
+1/5 Test #1: geo_contracts ....................   Passed    0.01 sec
+test 2
+    Start 2: geo_random
+
+2: Test command: /mnt/data/_mpf3a_work/geo-sanitize/geo_random
+2: Working Directory: /mnt/data/_mpf3a_work/geo-sanitize
+2: Test timeout computed to be: 1500
+2: geo_random PASS trials=300 max_roundtrip=9.9920072216264089e-16
+2/5 Test #2: geo_random .......................   Passed    0.12 sec
+test 3
+    Start 3: geo_fundamentals
+
+3: Test command: /mnt/data/_mpf3a_work/geo-sanitize/geo_fundamentals
+3: Working Directory: /mnt/data/_mpf3a_work/geo-sanitize
+3: Test timeout computed to be: 1500
+3: geo_fundamentals PASS checks=274 operations=37
+3/5 Test #3: geo_fundamentals .................   Passed    0.01 sec
+test 4
+    Start 4: geo_a_consumer
+
+4: Test command: /mnt/data/_mpf3a_work/geo-sanitize/geo_a_consumer
+4: Working Directory: /mnt/data/_mpf3a_work/geo-sanitize
+4: Test timeout computed to be: 1500
+4: cross = [0, 0, 1]
+4: rot2 = [-0.49999999999999972, 0.86602540378443882]
+4: rot3 = [2.2204460492503131e-16, 1, 0]
+4/5 Test #4: geo_a_consumer ...................   Passed    0.01 sec
+test 5
+    Start 5: geo_example
+
+5: Test command: /mnt/data/_mpf3a_work/geo-sanitize/geo_example
+5: Working Directory: /mnt/data/_mpf3a_work/geo-sanitize
+5: Test timeout computed to be: 1500
+5: T_10_20(1,2,3) = (0.877582562, 2.479425539, 3.000000000)
+5/5 Test #5: geo_example ......................   Passed    0.01 sec
+
+100% tests passed, 0 tests failed out of 5
+
+Total Test time (real) =   0.15 sec

@@ -1,0 +1,20 @@
+Previous symbols: 82
+Current symbols: 98
+Missing previous symbols: 0
+New symbols: 16
+vmar_geo_d_abi
+vmar_geo_d_bridge
+vmar_geo_d_eval
+vmar_geo_d_sizes
+vmar_geo_interpolate
+vmar_geo_line_condition
+vmar_geo_line_plane
+vmar_geo_lines
+vmar_geo_planes
+vmar_geo_point_jacobian
+vmar_geo_point_tangents
+vmar_geo_projection
+vmar_geo_projection_jacobian
+vmar_geo_quat_interpolate
+vmar_geo_segment_pair
+vmar_geo_segments2

@@ -1,0 +1,22 @@
+{
+  "candidate": "0.3.0",
+  "block": "MP-F3-B",
+  "platform": "Linux",
+  "source_lock": "26/26 PASS",
+  "release_ctest": "6/6",
+  "sanitizers_ctest": "6/6",
+  "native_B_checks": 346,
+  "native_A_checks": 274,
+  "public_symbols": 68,
+  "preserved_symbols": 51,
+  "python_tests": 20,
+  "oracle_B_checks": 4752,
+  "oracle_A_checks": 10420,
+  "legacy_scipy_scenarios": 308,
+  "R_catalog_static": "40/40",
+  "R_runtime": "NOT_RUN",
+  "macOS_B": "NOT_RUN",
+  "publication": "NOT_PERFORMED",
+  "jacobian_angular_norm_max": "2*pi",
+  "SPEC_01_literal": "NOT_RECOVERED"
+}

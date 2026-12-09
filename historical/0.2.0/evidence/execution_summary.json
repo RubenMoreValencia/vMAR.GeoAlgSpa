@@ -1,0 +1,59 @@
+{
+  "candidate": "0.2.0 MP-F3-A",
+  "publication": "not published",
+  "dependency_revision": "695af3e311f42e9b931d9541d01bc447bd61f5cf",
+  "dependency_build_files_verified": 26,
+  "base_candidate_manifest_verified": 44,
+  "public_symbols": 51,
+  "A_operations": 37,
+  "legacy_B_operations": 9,
+  "ctest_release": {
+    "passed": 5,
+    "total": 5,
+    "fundamental_checks": 274
+  },
+  "ctest_ASan_UBSan_both_libraries": {
+    "passed": 5,
+    "total": 5,
+    "fundamental_checks": 274
+  },
+  "external_C23_consumer": {
+    "passed": 1,
+    "total": 1
+  },
+  "python_installed": {
+    "passed": 14,
+    "total": 14
+  },
+  "R_catalog_static": {
+    "matched": 37,
+    "total": 37,
+    "runtime": "not executed"
+  },
+  "GEO_E01_E03": {
+    "nominal_scenarios": 256,
+    "exponent_spread_scenarios": 128,
+    "nominal_and_frontier_comparisons": 9260,
+    "exact_successes": 993,
+    "exact_components_bitwise": 2559,
+    "expected_range_rejections": 167,
+    "total_native_oracle_comparisons": 10420
+  },
+  "legacy_SO3_SE3_oracle": {
+    "status": "PASS",
+    "cases": 308,
+    "max_abs_error_so3": 7.771561172376096e-16,
+    "max_abs_error_se3": 3.425038030968608e-14,
+    "max_abs_error_exp_log": 3.4361402612148595e-14,
+    "max_abs_error_adjoint": 4.440892098500626e-16,
+    "python": "3.13.5",
+    "scipy": "1.17.0",
+    "numpy": "2.3.5",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "note": "Independent SciPy oracles; engine calls only C23 and NumAlg"
+  },
+  "R_CMD_check": "NOT_EXECUTED",
+  "macOS": "NOT_EXECUTED",
+  "SPEC_01_full_original": "not recovered",
+  "full_reproduction_script_Linux": "PASS, RUN_R=0"
+}

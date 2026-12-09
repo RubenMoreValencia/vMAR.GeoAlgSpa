@@ -1,0 +1,26 @@
+Internal ctest changing into directory: /tmp/geoe/repro_final/external-build
+UpdateCTestConfiguration  from :/tmp/geoe/repro_final/external-build/DartConfiguration.tcl
+UpdateCTestConfiguration  from :/tmp/geoe/repro_final/external-build/DartConfiguration.tcl
+Test project /tmp/geoe/repro_final/external-build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: installed_external
+
+1: Test command: /tmp/geoe/repro_final/external-build/geoalgspa_external
+1: Working Directory: /tmp/geoe/repro_final/external-build
+1: Test timeout computed to be: 10000000
+1: Installed C23 consumer PASS: NumAlg norm=1; SO2=(6.123233995736766e-17,1); Hamilton=(-60,12,30,24)
+1: Installed MP-F3-B C23 consumer PASS: SE2 identity and Lie Jacobian
+1: Installed MP-F3-C C23 consumer PASS: power=56
+1: Installed MP-F3-D C23 consumer PASS: projection and AD Jacobian
+1: Installed MP-F3-E C23 consumer PASS: frame chain and Jacobian
+1/1 Test #1: installed_external ...............   Passed    0.00 sec
+
+100% tests passed, 0 tests failed out of 1
+
+Total Test time (real) =   0.00 sec

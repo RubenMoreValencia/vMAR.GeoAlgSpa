@@ -1,0 +1,18 @@
+{
+  "scope": "Python-interface SO3 exp: ctypes\u2192C23/NumAlg versus SciPy API. Includes wrapper allocation; do not generalize.",
+  "native": {
+    "median_us_per_call": 8.709677000000001,
+    "p95_us_per_call": 9.371082,
+    "min_us_per_call": 8.603146
+  },
+  "scipy": {
+    "median_us_per_call": 8.711976,
+    "p95_us_per_call": 9.131832000000001,
+    "min_us_per_call": 8.552950999999998
+  },
+  "repetitions": 20,
+  "calls_per_repetition": 1000,
+  "warmups": 5,
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "python": "3.13.5"
+}

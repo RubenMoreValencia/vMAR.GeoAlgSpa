@@ -1,0 +1,18 @@
+{
+  "artifact": "vMAR.GeoAlgSpa_MP-F3_0.1.0",
+  "version": "0.1.0",
+  "date": "2026-12-08",
+  "reused_native_dependency": "vMAR.NumAlg 1.2.0",
+  "dependency_input_zip_sha256": "7a52e26eb3fdb55611379beaaf3a3fbd919b316445543f189f445ca03de6d4fb",
+  "github_publication": "not performed",
+  "tested_system": "Linux x86_64",
+  "ctest_release": "3/3 PASS",
+  "ctest_geo_sanitizers": "3/3 PASS",
+  "python_unit_installed": "8/8 PASS",
+  "scipy_oracle": "308/308 PASS",
+  "r_cmd_check": "NOT EXECUTED, R unavailable",
+  "macos_validation": "NOT EXECUTED",
+  "colab_validation": "NOT EXECUTED",
+  "geometry_conventions": "candidate, not ratified against literal original Plan Maestro",
+  "note": "Binary dependencies not bundled; compile from the official vMAR.NumAlg 1.2.0 sources."
+}

@@ -1,0 +1,15 @@
+Package: vmar.geoalgspa
+Type: Package
+Title: Geometría Espacial Nativa para el Ecosistema vMAR
+Version: 1.0.0
+Authors@R: person("Rubén Alexander", "More Valencia", role = c("aut", "cre"), email = "rmorev@unp.edu.pe")
+Description: Interfaz R para fundamentos geométricos planos y espaciales, grupos y álgebras de Lie,
+    álgebra espacial, geometría diferencial e integración operacional
+    mediante un motor científico propio C23 dependiente de vMAR.NumAlg 1.2.0.
+    Sin implementación matemática sustitutiva en R.
+License: MIT + file LICENSE
+Encoding: UTF-8
+RoxygenNote: 7.3.2
+Suggests: testthat (>= 3.0.0)
+Config/testthat/edition: 3
+SystemRequirements: Biblioteca nativa vMAR.GeoAlgSpa 1.0.0 y vMAR.NumAlg 1.2.0 instaladas

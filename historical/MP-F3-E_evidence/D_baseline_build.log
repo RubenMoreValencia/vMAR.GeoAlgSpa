@@ -1,0 +1,26 @@
+-- The C compiler identification is Clang 17.0.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/local/swift/usr/bin/clang - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Looking for vmar_na_ad_layout
+-- Looking for vmar_na_ad_layout - found
+-- Looking for vmar_na_ad_run
+-- Looking for vmar_na_ad_run - found
+-- Configuring done (0.5s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/geoe/d-build
+[ 16%] Building C object CMakeFiles/vmar_geoalgspa.dir/src/fundamentals_bridge.c.o
+[ 16%] Building C object CMakeFiles/vmar_geoalgspa.dir/src/bridge.c.o
+[ 25%] Building C object CMakeFiles/vmar_geoalgspa.dir/src/geoalgspa.c.o
+[ 33%] Building C object CMakeFiles/vmar_geoalgspa.dir/src/fundamentals.c.o
+[ 41%] Building C object CMakeFiles/vmar_geoalgspa.dir/src/lie.c.o
+[ 50%] Building C object CMakeFiles/vmar_geoalgspa.dir/src/lie_bridge.c.o
+[ 58%] Building C object CMakeFiles/vmar_geoalgspa.dir/src/spatial.c.o
+[ 66%] Building C object CMakeFiles/vmar_geoalgspa.dir/src/geometry.c.o
+[ 75%] Building C object CMakeFiles/vmar_geoalgspa.dir/src/interpolation.c.o
+[ 83%] Building C object CMakeFiles/vmar_geoalgspa.dir/src/differential.c.o
+[ 91%] Building C object CMakeFiles/vmar_geoalgspa.dir/src/geometry_bridge.c.o
+[100%] Linking C shared library libvmar_geoalgspa.so
+[100%] Built target vmar_geoalgspa

@@ -1,0 +1,15 @@
+id_bloque,requisito_D04_o_extension,capacidad,implementacion,experimento,estado_linux,estado_macOS_R
+D01,C-022,entidades cartesianas e invariantes,geometry.h,GEO-E11-E12,PASS,pendiente
+D02,C-022,primitivas 2D 3D,geometry.c,GEO-E11,PASS,pendiente
+D03,C-022/C-023,proyecciones,vmar_geo_projection,GEO-E11,PASS,pendiente
+D04,C-023,distancia punto entidad y rectas segmentos,vmar_geo_projection/vmar_geo_lines/vmar_geo_segment_pair,GEO-E11,PASS,pendiente
+D05,C-023,intersecciones rectas segmentos planos,vmar_geo_lines/vmar_geo_segments2/vmar_geo_line_plane/vmar_geo_planes,GEO-E11-E12,PASS,pendiente
+D06,C-023,degeneracion y clases,vmar_geo_relation/GEO_D_INDETERMINATE,GEO-E12,PASS,pendiente
+D07,extension C-012/C-013,interpolacion SO y quaternion,vmar_geo_interpolate/vmar_geo_quat_interpolate,GEO-E14,PASS,pendiente
+D08,extension C-014/C-016,interpolacion SE,vmar_geo_interpolate,GEO-E14,PASS,pendiente
+D09,extension C-015/C-016,Jacobiano proyeccion y pose,vmar_geo_projection_jacobian/vmar_geo_point_jacobian,GEO-E13,PASS,pendiente
+D10,NA-AD-01,sensibilidad multiple,vmar_geo_point_tangents,GEO-E13,PASS,pendiente
+D11,CT04,indicador de rango y kinks,vmar_geo_line_condition/vmar_geo_projection_jacobian,GEO-E12-E13,PASS,pendiente
+R01,CT10,Unicode portable,bindings/R/R,revision estatica,PASS estatico,R CMD check pendiente
+R02,CT09/CT10,registro nativo D,bindings/R/src/adapter.c,revision estatica,PASS estatico,R CMD check pendiente
+R03,CT10,HF1 permanente,scripts/validar_R.R,revision estatica,PASS estatico,R CMD check pendiente

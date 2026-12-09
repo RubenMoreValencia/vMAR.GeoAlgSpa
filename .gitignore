@@ -1,0 +1,29 @@
+# Generated builds and local binaries
+build*/
+*.o
+*.so
+*.so.*
+*.dylib
+*.dll
+*.a
+*.pyc
+__pycache__/
+*.egg-info/
+.Rcheck/
+.Rproj.user/
+.DS_Store
+
+# Local IDE, interpreters, validation output and notebooks
+.idea/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+CMakeUserPresets.json
+.venv*/
+.env
+.Rhistory
+.RData
+.Ruserdata
+.ipynb_checkpoints/
+Validacion_GeoAlgSpa_*/
+*.tar.gz

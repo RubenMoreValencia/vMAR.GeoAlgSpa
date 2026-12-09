@@ -1,0 +1,19 @@
+-- Install configuration: "Debug"
+-- Installing: /tmp/vmar-geob-full-030/na-san-stage/lib/libvmar_numalg.so
+-- Installing: /tmp/vmar-geob-full-030/na-san-stage/include
+-- Installing: /tmp/vmar-geob-full-030/na-san-stage/include/vmar_numalg
+-- Installing: /tmp/vmar-geob-full-030/na-san-stage/include/vmar_numalg/matrix.h
+-- Installing: /tmp/vmar-geob-full-030/na-san-stage/include/vmar_numalg/spectral.h
+-- Installing: /tmp/vmar-geob-full-030/na-san-stage/include/vmar_numalg/differential.h
+-- Installing: /tmp/vmar-geob-full-030/na-san-stage/include/vmar_numalg/factorization.h
+-- Installing: /tmp/vmar-geob-full-030/na-san-stage/include/vmar_numalg/workspace.h
+-- Installing: /tmp/vmar-geob-full-030/na-san-stage/include/vmar_numalg/ffi.h
+-- Installing: /tmp/vmar-geob-full-030/na-san-stage/include/vmar_numalg/status.h
+-- Installing: /tmp/vmar-geob-full-030/na-san-stage/include/vmar_numalg/numalg.h
+-- Installing: /tmp/vmar-geob-full-030/na-san-stage/include/vmar_numalg/types.h
+-- Installing: /tmp/vmar-geob-full-030/na-san-stage/include/vmar_numalg/vector.h
+-- Installing: /tmp/vmar-geob-full-030/na-san-stage/include/vmar_numalg/linear.h
+-- Installing: /tmp/vmar-geob-full-030/na-san-stage/include/vmar_numalg/diagnostics.h
+-- Installing: /tmp/vmar-geob-full-030/na-san-stage/lib/cmake/vmar_numalg/vmar_numalgTargets.cmake
+-- Installing: /tmp/vmar-geob-full-030/na-san-stage/lib/cmake/vmar_numalg/vmar_numalgTargets-debug.cmake
+-- Installing: /tmp/vmar-geob-full-030/na-san-stage/lib/cmake/vmar_numalg/vmar_numalgConfig.cmake

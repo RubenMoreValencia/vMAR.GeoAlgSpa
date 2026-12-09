@@ -1,0 +1,13 @@
+id,responsabilidad,artefacto,estado_linux,estado_macOS_R
+F01,Fuentes y Plan Maestro,docs/FUENTES.md; docs/TRAZABILIDAD_MP_F3.csv,Fuente E y lock PASS; SPEC-01 pendiente,Referencia E aceptada
+F02,Especificación científica,docs/SPEC_GeoAlgSpa_1.0.0.md,Documentada,Ratificación pendiente
+F03,Algoritmos y estabilidad,docs/SPEC_GeoAlgSpa_1.0.0.md; contratos A-E,Documentado y pruebas de frontera,Pendiente Final
+F04,API ABI y memoria,docs/API_ABI_1.0.0.md; docs/FFI_1_0_LOCK.csv,107/107 y 123/123 PASS,Pendiente Final
+F05,Capacidades y regresión,docs/TRAZABILIDAD_MP_F3.csv; evidence/oracle*.json,PASS,Pendiente Final
+F06,Fronteras numéricas,tests/oracle_final.py; reference/oracle_final.R,265+4 PASS,Pendiente Final
+F07,Rendimiento,benchmarks/bench_lie_spatial.c; evidence/benchmark*.csv,Ejecutado,Pendiente Final
+F08,Compatibilidad y consumidores,scripts/validar_abi_E_final.sh; examples/installed_consumer,2/2 replay y 2/2 consumidor PASS,Pendiente Final
+F09,Interoperabilidad,bindings; scripts/validar_R.R; reference/run_in_RStudio_MP_F3_Final.R,Python 29/29; R no ejecutado,Pendiente Final
+F10,Evidencias científicas,evidence; docs/RESULTADOS_MP_F3_FINAL.md,24132 registros PASS,Pendiente Final
+F11,Contrato de dependencia MP-F4,docs/CONTRATO_CONSUMIDOR_MP_F4.md; examples/installed_consumer/mpf4_preflight.c,336 checks PASS,Pendiente Final
+F12,Distribución 1.0.0,README.md; LICENSE; CITATION.cff; SHA256SUMS; docs/ACTA_CIERRE_MP_F3.md,Preparada,Autorización de publicación pendiente

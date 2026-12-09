@@ -1,0 +1,4 @@
+Executable R lines ASCII: PASS (comments UTF-8 preserved)
+Legacy unregistered .C calls: removed
+Registration and ABI binding present: static inspection only
+R compiler/R runtime/R CMD check: NOT EXECUTED

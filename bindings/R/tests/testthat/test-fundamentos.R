@@ -1,0 +1,22 @@
+test_that("fundamentos llaman a C23, con contrato y catálogo", {
+  ruta <- Sys.getenv("VMAR_GEOALGSPA_LIB")
+  if (!nzchar(ruta) || !file.exists(ruta)) {
+    if (identical(Sys.getenv("VMAR_GEO_REQUIRE_NATIVE"),"1")) stop("Motor C23 requerido para el gate.")
+    skip("Motor C23 no instalado")
+  }
+  geo_abrir(ruta)
+  catalogo <- geo_catalogo_fundamentos()
+  expect_equal(nrow(catalogo), 37L)
+  expect_equal(geo_fundamentos("unit2", c(3,4)), c(.6,.8), tolerance=1e-15)
+  expect_equal(geo_fundamentos("cross3", c(1,0,0),c(0,1,0)),c(0,0,1))
+  expect_equal(geo_fundamentos("hamilton", c(0,1,0,0),c(0,0,1,0)),c(0,0,0,1))
+  r <- geo_fundamentos("so2_from_angle", pi/2)
+  expect_equal(geo_fundamentos("so2_apply",r,c(1,0)),c(0,1),tolerance=1e-14)
+  expect_equal(geo_fundamentos("reframe2",diag(c(2,1)),r),c(1,0,0,2),tolerance=1e-14)
+  q <- geo_fundamentos("quat_from_axis_angle", c(0,0,1),pi/2)
+  expect_equal(geo_fundamentos("quat_apply",q,c(1,0,0)),c(0,1,0),tolerance=1e-14)
+  expect_equal(geo_fundamentos("so3_diagnostics", diag(3)),c(0,1,0))
+  expect_error(geo_fundamentos("unit2",c(0,0)), "Estado C23.*4")
+  expect_error(geo_fundamentos("unit2",c(Inf,1)), "Estado C23.*2")
+  expect_error(geo_fundamentos("unit2",1), "Dimensiones")
+})

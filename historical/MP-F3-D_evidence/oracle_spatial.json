@@ -1,0 +1,36 @@
+{
+  "seed": 4309,
+  "scenarios": 128,
+  "comparisons": 1540,
+  "counts": {
+    "motion": 128,
+    "force": 128,
+    "power": 128,
+    "cross_motion": 128,
+    "cross_force": 128,
+    "inertia": 128,
+    "inertia_reframe": 128,
+    "inertia_check": 128,
+    "momentum": 128,
+    "energy": 128,
+    "energy_invariance": 128,
+    "momentum_covariance": 128,
+    "expected_rejection": 4
+  },
+  "max_absolute_errors": {
+    "motion": 8.881784197001252e-16,
+    "force": 4.440892098500626e-15,
+    "power": 3.552713678800501e-15,
+    "cross_motion": 8.881784197001252e-16,
+    "cross_force": 1.7763568394002505e-15,
+    "inertia": 1.4210854715202004e-14,
+    "inertia_reframe": 8.526512829121202e-14,
+    "inertia_check": 0,
+    "momentum": 2.842170943040401e-14,
+    "energy": 5.684341886080802e-14,
+    "energy_invariance": 5.684341886080802e-14,
+    "momentum_covariance": 6.394884621840902e-14
+  },
+  "atol": 1e-11,
+  "rtol": 1e-11
+}

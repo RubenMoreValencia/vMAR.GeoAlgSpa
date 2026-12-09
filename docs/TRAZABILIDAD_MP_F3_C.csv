@@ -1,0 +1,11 @@
+id_bloque,requisito_D04,capacidad,simbolos,experimento,estado_linux,estado_macOS_R
+C01,C-019/C-020,representacion espacial,spatial.h,GEO-E09,PASS,pendiente
+C02,C-019,transformacion movimiento,vmar_geo_spatial_motion,GEO-E09.1,PASS,pendiente
+C03,C-020,transformacion fuerza,vmar_geo_spatial_force,GEO-E09.2-3,PASS,pendiente
+C04,C-019,producto movimiento,vmar_geo_spatial_cross_motion,GEO-E09.4,PASS,pendiente
+C05,C-020,producto dual,vmar_geo_spatial_cross_force,GEO-E09.4,PASS,pendiente
+C06,C-021,cambio de marco inercia,vmar_geo_spatial_inertia_reframe,GEO-E10.3,PASS,pendiente
+C07,C-021,construccion inercia,vmar_geo_spatial_inertia,GEO-E10.1-2,PASS,pendiente
+C08,C-019/C-020/C-021,diagnosticos energia potencia momento,spatial_inertia_check/spatial_energy/spatial_power/spatial_momentum,GEO-E09.3/GEO-E10.4-5,PASS,pendiente
+R01,CT10,escapes Unicode,bindings/R/R/,revision estatica,implementado,R CMD check pendiente
+R02,CT09/CT10,adaptador registrado,bindings/R/src/adapter.c,revision estatica,implementado,R CMD check pendiente

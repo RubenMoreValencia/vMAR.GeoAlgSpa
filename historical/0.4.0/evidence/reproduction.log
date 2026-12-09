@@ -1,0 +1,11 @@
+Evidencias de reproducción: /tmp/geoc_final/evidence
+NUMALG SOURCE LOCK: 26/26 PASS
+100% tests passed, 0 tests failed out of 7
+
+Total Test time (real) =   0.02 sec
+100% tests passed, 0 tests failed out of 7
+
+Total Test time (real) =   0.19 sec
+MP-F3-C: gates C23 Release, ASan/UBSan, consumidor instalado, Python y oráculos completados.
+Biblioteca: /tmp/geoc_final/geo-stage/lib/libvmar_geoalgspa.so
+Evidencias: /tmp/geoc_final/evidence

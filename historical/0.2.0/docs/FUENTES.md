@@ -1,0 +1,10 @@
+# Fuentes y recuperación MP-RG-001
+
+1. `Plan_Maestro_vMAR_MP-F0-E_EC_MP-F1-Final_NumAlg_1.2.0.docx`, 08/12/2026: pp. 4–7 (responsabilidades, 23 requisitos y secuencia), pp. 9–10 (CT01–CT14), pp. 19–22 (NumAlg 1.2.0 y continuidad). Se consultó la representación textual completa disponible en el proyecto.
+2. `D04_matriz_rectora_25.csv`: C-001–C-023; recuperación puntual del ámbito de GeoAlgSpa. `D06_contratos.csv`: CT01–CT14 recuperados. El texto original completo SPEC-01 no fue localizado; el contrato por operación de A es candidato y esta limitación sigue abierta.
+3. Prompt de continuidad del investigador de 08/12/2026, reglas MP-RG-001/002/003, bloques de MP-F3 acordados en la conversación.
+4. Repositorio oficial: https://github.com/RubenMoreValencia/vMAR.NumAlg/tree/695af3e311f42e9b931d9541d01bc447bd61f5cf ; revisión recuperada mediante acceso GitHub. Se consultaron blobs de todos los archivos CMake, licencia, encabezados y fuentes de construcción enumerados en `NUMALG_SOURCE_LOCK.csv`. El ZIP local NumAlg se extrajo y los 26 blobs coincidieron. Se construyó esa fuente sin modificaciones, tanto Release como con sanitizadores. No se afirma equivalencia de todos los archivos auxiliares del repositorio ni una nueva certificación de MP-F2.
+5. Contrato NA-AD-01: https://github.com/RubenMoreValencia/vMAR.NumAlg/blob/695af3e311f42e9b931d9541d01bc447bd61f5cf/docs/DIFERENCIAL_1_2.md ; API `include/vmar_numalg/differential.h`, `vector.h`, `matrix.h`, `status.h`, y workspace. La implementación usa esos contratos directamente.
+6. `vMAR.GeoAlgSpa_MP-F3_0.1.0_Candidato_Funcional.zip`, entrega previa de la conversación. SHA-256 y manifiesto 44/44 en `evidence/base_candidate_manifest.log`. La copia local también coincide con los 44 archivos sellados. Se preservaron funciones/IDs históricos; se refactorizaron y ampliaron los núcleos geométricos según el bloque A, y se repitió su regresión.
+
+NumPy/SciPy y `Fraction` son oráculos independientes de ejecución; no constituyen dependencias de la biblioteca. No se incorporó código de otros motores, no se publicó remotamente y no se atribuye a SPEC-01 un texto que no se recuperó.

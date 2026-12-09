@@ -1,10 +1,11 @@
+1a1dbe176bc233b499d35a57db7513f2941c99ab9759f177830c9149be99005b  ./.gitattributes
 86e09705b489c6e71990a0a82832a78fbcc2ae08313ca7d9e5fbc11cc3afdce7  ./.gitignore
-b8a1d664b37b0d02e6ad6bdbc9966ec1f8bb31040536f05b8e79465f75ae0ea2  ./CHANGELOG.md
-0b7e95d7a97a17a2188a706d475daa5b6003736fd64680848a468b9af98b6e21  ./CITATION.cff
+d50b88233eb227757bc974ff37402a0855e13e0cc443808b2867187dd7c33bdc  ./CHANGELOG.md
+d8181977cbbdbedbeaa90db057a4b28d6db63f90ccb4ccd45a70164c37d55548  ./CITATION.cff
 7245c2fdc158899d28490a174459b61ba4a69554200bae6453a24d9aae4fa0cd  ./CMakeLists.txt
 40490feb75da23a7e17d244bebf7c8b083a71751a5b3fe62e4b656a268fa67aa  ./LICENSE
-83e590be3324f3e7fe80f7144390105a4d8a65e3b746f99a4c3b732c688693ca  ./README.en.md
-d21098debc93b0951a090d72d792208b6d35e150caf8c848f9476c94e325291d  ./README.md
+7e004220016c37f9c01ad8386736a3f16f3fca4546f088c6f608f9de3fe65d30  ./README.en.md
+384093156fac9c2d7932ffae18716f9fa8b65bc4d4694329afd320f1b45101f1  ./README.md
 8d701445970dcaa1b0be5a2843f652dc00f9cac4a1aeeab5f74b367cb96d20a6  ./benchmarks/bench_fundamentals.c
 68df5b814113677cafcdbcf5fe148b28560b207ac5b3a39448ba72c748fcb1ac  ./benchmarks/bench_geometry.c
 6a3663ef8c291dbc83a6fd65f411a26aa6875b4835e5d62cb5e9235a160070b3  ./benchmarks/bench_integration.c
@@ -27,7 +28,6 @@ edda529fe9474767b3a69d867bbed8201282fbdb67332cbc1682be00ea3f0c9b  ./bindings/R/m
 adcaf0768a0ba9b51335ab3ecc4dd617f5fcb0177a07bb118de8a018df55e3fd  ./bindings/R/man/geo_operaciones.Rd
 6d783b1998ae1b922346998383ba2816537ded29de65a7e3692b47f8dbfce2ea  ./bindings/R/man/vmar.geoalgspa-package.Rd
 446531ce2ebd8dbcf697fbd774733037149db3a22b5dbcd9c7aecf00a56d89fd  ./bindings/R/src/adapter.c
-50def480925764b5f7c02782eaf095b8de4860eaf8a7587460a98493bfbc60f8  ./bindings/R/tests/testthat.R
 061e3257e2d1a14ecec6fe71d601e30c2f6ec5eaa149e639ff05b4a27581284f  ./bindings/R/tests/testthat/test-core.R
 f6e8e04f7e643e9c145a4b62466f6c268e246ff53e3b353be7e897a9567b6e0d  ./bindings/R/tests/testthat/test-final.R
 86ef956014ca2243500c94d6b7267bb13172a18788f0216c869bf610af18eac3  ./bindings/R/tests/testthat/test-fundamentos.R
@@ -35,6 +35,7 @@ f6e8e04f7e643e9c145a4b62466f6c268e246ff53e3b353be7e897a9567b6e0d  ./bindings/R/t
 70537c9d8e19925aa705fada0464f4d8432d8ad56ad4260f1029bcc4df22ce4f  ./bindings/R/tests/testthat/test-integration.R
 ae59e5c3e1b3bdf5ae39771cc380947cda8d736a172ec25a61236aa347bdb410  ./bindings/R/tests/testthat/test-lie.R
 f10e351da2b9e5395b86cf9e9a2386bf7dcf19c616a6dc25b26412b66189d092  ./bindings/R/tests/testthat/test-spatial.R
+50def480925764b5f7c02782eaf095b8de4860eaf8a7587460a98493bfbc60f8  ./bindings/R/tests/testthat.R
 40490feb75da23a7e17d244bebf7c8b083a71751a5b3fe62e4b656a268fa67aa  ./bindings/python/LICENSE
 1e25e375e0b9809e5e2fb4a24c820654ba869d4599bd65000c3aeea66b4530d7  ./bindings/python/pyproject.toml
 b177ae6aeb2457db4a074383ebec253327151a2b04a37e1e319f456b963718ab  ./bindings/python/tests/test_fundamentals.py
@@ -60,8 +61,8 @@ bc45ef1c7dbaf4fcfa638b60c23f5d2f834def3d58f0a32f65cb321feea089a1  ./docs/CONTRAT
 5609e09863ad96d8ee66e2d6ee7e0077f97b4b0113376c99414e554434b9934f  ./docs/CONTRATO_MP_F3_C.md
 ec5d7ba50a3322cd091a6805be03925d5db1c05991d31c9ef7aa79cf66d1a903  ./docs/CONTRATO_MP_F3_D.md
 5fac5ee813dd2f030203dc99872b42ea0d08e322acb10aa7ed820f6abc546d6f  ./docs/CONTRATO_MP_F3_E.md
-d679ecc32b7fbfb2d18202741f0f0bd6f34532655266189012c5fb7cfb6a633b  ./docs/FFI_1_0_LOCK.csv
-5d37709bd58966615b87c07b0823bf2f83763d38dc3da091bff04fe3a71c88fe  ./docs/FFI_D_LOCK.csv
+287a717b161e0650c1195342d3541699a08012c41fac2f0dca4ca675ed49c661  ./docs/FFI_1_0_LOCK.csv
+a8128e963feb8fce77a6a94a72dd36a514a9235db260068475966f6729a72e9a  ./docs/FFI_D_LOCK.csv
 769adfd30db70b973adbb30d2ae6a8984e399d07153fe2e354fb9b554416da93  ./docs/FUENTES.md
 3d528408a9b243fdb17e8e6674544ef2b9127cf7bca24d075414f70b5b189f23  ./docs/GUIA_PUBLICACION_GITHUB_DESKTOP.md
 3830b253eebff7cbef59e63b71eda126fc7cda0de890285b511874a827506bcd  ./docs/NUMALG_SOURCE_LOCK.csv
@@ -76,8 +77,8 @@ edced414017ac2f16b8ac6e5ae7ec79a15f82a4c0acf70c570688f73450af599  ./docs/RESULTA
 74accaeeab85683bf277a1276ca77abee79fa16f06d30e017c75b43bf5cefead  ./docs/REVISION_MP_F3_A.md
 238f54b201e45f79bf307fe46884a14bc8d186dca0aabf6a94fd51af5132f758  ./docs/SPEC_GeoAlgSpa_1.0.0.md
 ba230959964dee43060f3f2124a065500ce023c621f1734f9310c19f9270e7b0  ./docs/TRAZABILIDAD_FINAL.csv
-ffedace30c4ed87ce58e7a7ad0f3a20d94a5081c0301f3fde986f8aa7ceadc71  ./docs/TRAZABILIDAD_MP_F3.csv
-de1060c601f14b1671ec8d40b4798c01f387457e6b1e5b829684dac625752184  ./docs/TRAZABILIDAD_MP_F3_A.csv
+45851410c196e2a3abbe1993c1d16c5ee22ee6ea2434590ab9507bd66b511743  ./docs/TRAZABILIDAD_MP_F3.csv
+c963ba70e41ec9137b1fb1f9c0dd36a755952fc546122a7c7cb6462136e23bfd  ./docs/TRAZABILIDAD_MP_F3_A.csv
 debc4a33e3af1ec622b6a97c44c75c3a6577f18e120ded8c15609b58da50b612  ./docs/TRAZABILIDAD_MP_F3_B.csv
 c557a8c1fc4ad07c8c28abae6849effa5d1c5808d8f906424df347f15e54d8b4  ./docs/TRAZABILIDAD_MP_F3_C.csv
 6282fe2bc02006d792a844691e385d3a8d431874ba7b8f3bc26c11d0a4a76d19  ./docs/TRAZABILIDAD_MP_F3_D.csv
@@ -159,7 +160,7 @@ bc45ef1c7dbaf4fcfa638b60c23f5d2f834def3d58f0a32f65cb321feea089a1  ./historical/0
 d0e25d4f49177af16caa4d6afba91207d22afbc7edc98ccecd71247a0b2f75fa  ./historical/0.2.0/docs/PROTOCOLO_VALIDACION_A.md
 7605cb09a7f9fb3693ccfd9738369e7e2ad8ef850e8ab0784810cec94fb81c1f  ./historical/0.2.0/docs/RESULTADOS.md
 74accaeeab85683bf277a1276ca77abee79fa16f06d30e017c75b43bf5cefead  ./historical/0.2.0/docs/REVISION_MP_F3_A.md
-de1060c601f14b1671ec8d40b4798c01f387457e6b1e5b829684dac625752184  ./historical/0.2.0/docs/TRAZABILIDAD_MP_F3_A.csv
+c963ba70e41ec9137b1fb1f9c0dd36a755952fc546122a7c7cb6462136e23bfd  ./historical/0.2.0/docs/TRAZABILIDAD_MP_F3_A.csv
 b895b26775153a7cfd2615a4f3c4e6dd6c7b3bdd731c9cd16a5645b561bc80d4  ./historical/0.2.0/evidence/R_catalog_static.log
 ac90f7b673ae1a7fdc57672e2f22a4f4a2401c5de889b323eac2a194c061fc95  ./historical/0.2.0/evidence/base_candidate_manifest.log
 a8986d2e5083b55624d73c5d6cfcaf7990d61fea1c32f3115e2691d357157f2b  ./historical/0.2.0/evidence/benchmark_native.csv

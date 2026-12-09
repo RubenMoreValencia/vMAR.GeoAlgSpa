@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Cite esta distribución experimental cuando se utilice en investigación reproducible."
+message: "Si utiliza este software en investigación, cite esta versión y registre el commit utilizado."
 type: software
 title: "vMAR.GeoAlgSpa: geometría algebraica y espacial nativa del ecosistema vMAR"
 authors:
@@ -7,4 +7,5 @@ authors:
     given-names: "Rubén Alexander"
 version: 1.0.0
 license: MIT
-abstract: "Biblioteca C23 de fundamentos vectoriales, tensores, rotaciones, cuaterniones, grupos geométricos y álgebras de Lie, álgebra espacial que reutiliza vMAR.NumAlg 1.2.0, con consumidores R y Python. MP-F3-Final 1.0.0, con geometría diferencial y composición operacional; candidato de publicación."
+repository-code: "https://github.com/RubenMoreValencia/vMAR.GeoAlgSpa"
+abstract: "Biblioteca C23 de fundamentos vectoriales, tensores, rotaciones, cuaterniones, grupos geométricos y álgebras de Lie, álgebra espacial que reutiliza vMAR.NumAlg 1.2.0, con consumidores R y Python. MP-F3-Final 1.0.0, con geometría diferencial y composición operacional; código fuente publicado."

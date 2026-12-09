@@ -1,8 +1,10 @@
-# 1.0.0 — MP-F3-Final (publication candidate)
+# 1.0.0 — MP-F3-Final (published source)
+
+- Documentation review, 2026-12-09: clarify publication status, extend bilingual quickstart, update citation metadata and integrity manifest for the published LF-normalized tree. No changes to the mathematical engine, API/ABI or historical evidence. Original engine commit: `1c6c574d97b0c5f746fe0dadd7e5fcdbf14c7804`. Historical entries retain their original validation status.
 
 - Preserve all 14 E mathematical source files, 107 public symbols, 123 FFI protocol contracts and native loader ABI epoch 0; NumAlg 1.2.0 unchanged.
 - Add F01–F06 boundary oracle (265 comparisons, four expected rejections), F10 installed consumer (336 checks on 1..16 chain factors), ABI replay E→Final, full A–E regression, isolated B/C benchmark with three trials and reproducible Final RStudio entry point.
-- Consolidate scientific, computational and API/ABI specifications; retain previous contracts and historic evidence. HF1 retained. Source folder named vMAR.GeoAlgSpa for GitHub Desktop; no fabricated Git history or remote publication.
+- Consolidate scientific, computational and API/ABI specifications; retain previous contracts and historic evidence. HF1 retained. Source folder named vMAR.GeoAlgSpa for GitHub Desktop; original delivery preceded remote publication.
 - Linux Release and ASan/UBSan 11/11 each, installed consumers 2/2, E-linked replay 2/2, Python 29/29. Final macOS/R and SPEC-01 source ratification pending; E macOS/R acceptance reported by researcher. See docs/ACTA_CIERRE_MP_F3.md.
 
 ---
@@ -19,6 +21,15 @@
 - 29 operaciones FFI D; 12 funciones matemáticas y cuatro de transporte; 98 símbolos C23, 82 preservados. Geometría 2D/3D, clasificación y proximidad, interpolación SO/SE/cuaterniones, Jacobianos y sensibilidad múltiple con NA-AD-01.
 - Contrato D ampliado, oráculos E11–E14, benchmark D, adaptadores Python y R registrados. HF1 se incorpora permanentemente, con arranque NAMESPACE y `Status: OK` obligatorio.
 - Linux: 8/8 Release y ASan/UBSan, consumidor instalado 1/1, Python 25/25, 4528 comparaciones D y 5 rechazos. Regresiones A+B+C ejecutadas; R/macOS D pendientes. No publicación remota.
+
+# 0.4.0 — MP-F3-C (candidate)
+- Spatial algebra: motion/force actions, cross operators, inertia construction/check/reframe, momentum, energy, power.
+- Native C protocol with ten operations; 82 public symbols including all 68 previous symbols.
+- R01: Unicode escapes in executable R code; UTF-8 documentation preserved.
+- R02: registered native R adapter, with dynamic binding and independent ABI checks for A/B/C. No duplicate engine; R runtime verification pending.
+- Python license SPDX expression; setuptools>=77 preflight.
+- RStudio direct runner with independent R oracle, no new project or global package install.
+- Linux actual native/installed-consumer/Python/oracle gates completed; macOS and R remain pending.
 
 # 0.3.0 — MP-F3-B, candidato funcional (2026-12-08)
 
@@ -39,12 +50,3 @@
 
 - SO3, cuaterniones, SE3, exponenciales/logaritmos, adjunto, marcos y API experimental. NumAlg 1.2.0 como dependencia.
 - Linux: 3/3 Release y sanitizers, Python 8/8 y 308/308 escenarios SciPy. R/macOS no ejecutados. Evidencia histórica preservada en `historical/0.1.0/`.
-
-## 0.4.0 — MP-F3-C (candidate)
-- Spatial algebra: motion/force actions, cross operators, inertia construction/check/reframe, momentum, energy, power.
-- Native C protocol with ten operations; 82 public symbols including all 68 previous symbols.
-- R01: Unicode escapes in executable R code; UTF-8 documentation preserved.
-- R02: registered native R adapter, with dynamic binding and independent ABI checks for A/B/C. No duplicate engine; R runtime verification pending.
-- Python license SPDX expression; setuptools>=77 preflight.
-- RStudio direct runner with independent R oracle, no new project or global package install.
-- Linux actual native/installed-consumer/Python/oracle gates completed; macOS and R remain pending.

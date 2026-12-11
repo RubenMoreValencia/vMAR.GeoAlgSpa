@@ -6,7 +6,7 @@
 typedef void (*old_bridge)(int*,double*,double*,double*,int*,int*);
 typedef void (*bridge)(int*,double*,int*,double*,int*,double*,int*,int*);
 static old_bridge legacy;
-static bridge a_bridge,b_bridge,c_bridge,d_bridge,e_bridge;
+static bridge a_bridge,b_bridge,c_bridge,d_bridge,e_bridge,f_bridge;
 static SEXP geo_bind_d(SEXP p,SEXP abi){
  if(TYPEOF(p)!=EXTPTRSXP||TYPEOF(abi)!=EXTPTRSXP) Rf_error("Invalid D symbols");
  bridge x=(bridge)R_ExternalPtrAddrFn(p);
@@ -20,6 +20,13 @@ static SEXP geo_bind_e(SEXP p,SEXP abi){
  uint32_t (*f)(void)=(uint32_t(*)(void))R_ExternalPtrAddrFn(abi);
  if(!x||!f||f()!=10000) Rf_error("Incompatible E ABI");
  e_bridge=x;return R_NilValue;
+}
+static SEXP geo_bind_f(SEXP p,SEXP abi){
+ if(TYPEOF(p)!=EXTPTRSXP||TYPEOF(abi)!=EXTPTRSXP) Rf_error("Invalid F symbols");
+ bridge x=(bridge)R_ExternalPtrAddrFn(p);
+ uint32_t (*f)(void)=(uint32_t(*)(void))R_ExternalPtrAddrFn(abi);
+ if(!x||!f||f()!=10000) Rf_error("Incompatible F ABI");
+ f_bridge=x;return R_NilValue;
 }
 static SEXP geo_bind(SEXP p,SEXP a,SEXP b,SEXP c,SEXP abi_a,SEXP abi_b,SEXP abi_c){
     if(TYPEOF(p)!=EXTPTRSXP||TYPEOF(a)!=EXTPTRSXP||TYPEOF(b)!=EXTPTRSXP||TYPEOF(c)!=EXTPTRSXP) Rf_error("Invalid native symbols");
@@ -40,6 +47,7 @@ WRAP(geo_b,b_bridge)
 WRAP(geo_c,c_bridge)
 WRAP(geo_d,d_bridge)
 WRAP(geo_e,e_bridge)
+WRAP(geo_f,f_bridge)
 static const R_NativePrimitiveArgType legacy_types[]={INTSXP,REALSXP,REALSXP,REALSXP,INTSXP,INTSXP};
 static const R_NativePrimitiveArgType bridge_types[]={INTSXP,REALSXP,INTSXP,REALSXP,INTSXP,REALSXP,INTSXP,INTSXP};
 static const R_CMethodDef c_methods[]={
@@ -49,6 +57,7 @@ static const R_CMethodDef c_methods[]={
  {"geo_c",(DL_FUNC)&geo_c,8,(R_NativePrimitiveArgType*)bridge_types},
  {"geo_d",(DL_FUNC)&geo_d,8,(R_NativePrimitiveArgType*)bridge_types},
  {"geo_e",(DL_FUNC)&geo_e,8,(R_NativePrimitiveArgType*)bridge_types},
+ {"geo_f",(DL_FUNC)&geo_f,8,(R_NativePrimitiveArgType*)bridge_types},
  {NULL,NULL,0,NULL}};
-static const R_CallMethodDef call_methods[]={{"geo_bind",(DL_FUNC)&geo_bind,7},{"geo_bind_d",(DL_FUNC)&geo_bind_d,2},{"geo_bind_e",(DL_FUNC)&geo_bind_e,2},{NULL,NULL,0}};
+static const R_CallMethodDef call_methods[]={{"geo_bind",(DL_FUNC)&geo_bind,7},{"geo_bind_d",(DL_FUNC)&geo_bind_d,2},{"geo_bind_e",(DL_FUNC)&geo_bind_e,2},{"geo_bind_f",(DL_FUNC)&geo_bind_f,2},{NULL,NULL,0}};
 void attribute_visible R_init_vmar_geoalgspa(DllInfo *dll){R_registerRoutines(dll,c_methods,call_methods,NULL,NULL);R_useDynamicSymbols(dll,FALSE);R_forceSymbols(dll,TRUE);}

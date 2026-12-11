@@ -3,7 +3,7 @@ requires = ["setuptools>=77", "wheel"]
 build-backend = "setuptools.build_meta"
 [project]
 name = "vmar-geoalgspa"
-version = "1.0.0"
+version = "1.1.0"
 description = "Native C23 geometry in the DSNeuralRNAS vMAR ecosystem"
 requires-python = ">=3.10"
 license = "MIT"

@@ -1,11 +1,17 @@
-# vMAR.GeoAlgSpa · 1.0.0 — MP-F3-Final
+# vMAR.GeoAlgSpa · 1.1.0 — GEO-H02 · MP-F5 preparación
 
 **Geometría algebraica y espacial nativa · Filosofía DSNeuralRNAS**  
 Dr. Rubén Alexander More Valencia · Universidad Nacional de Piura, Perú.
 
 [English](README.en.md) · [Especificación integral](docs/SPEC_GeoAlgSpa_1.0.0.md) · [API/ABI](docs/API_ABI_1.0.0.md) · [Publicación](docs/GUIA_PUBLICACION_GITHUB_DESKTOP.md)
 
-Motor C23 acumulativo A+B+C+D+E. NumAlg 1.2.0 es una dependencia independiente (revisión `695af3e311f42e9b931d9541d01bc447bd61f5cf`). GeoAlgSpa aporta fundamentos geométricos, cuaterniones y rotaciones, SO/SE, Lie, adjuntos, álgebra espacial, geometría diferencial, composición y proximidad. NumAlg aporta álgebra y NA-AD-01; R y Python son consumidores nativos, no motores alternativos. 107 símbolos C23, 123 operaciones FFI (37/40/10/29/7), 14 archivos matemáticos preservados de 0.6.0. API tipada: 1..16 poses y 1..16 tangentes; FFI E: tres poses y tres/seis tangentes. No implementa cinemática articulada, dinámica multicuerpo, predicados exactos ni colisiones continuas.
+Motor C23 acumulativo A+B+C+D+E+F. NumAlg 1.2.0 es una dependencia independiente (revisión `695af3e311f42e9b931d9541d01bc447bd61f5cf`). GeoAlgSpa aporta fundamentos geométricos, cuaterniones y rotaciones, SO/SE, Lie, adjuntos, álgebra espacial, geometría diferencial, composición y proximidad. NumAlg aporta álgebra y NA-AD-01; R y Python son consumidores nativos, no motores alternativos. La versión publicada 1.0.0 preserva 107 símbolos y 123 operaciones A–E. La versión 1.1.0 agrega seis símbolos de interfaz y dos operaciones F para GEO-H02: 113 símbolos y 125 operaciones; conserva A–E, SOVERSION=0 y NumAlg 1.2.0. API tipada: 1..16 poses y 1..16 tangentes; FFI E: tres poses y tres/seis tangentes. No implementa cinemática articulada, dinámica multicuerpo, predicados exactos ni colisiones continuas.
+
+## Preparación de escalabilidad 1.1.0 — GEO-H02
+
+La directiva DEH condiciona una extensión de GeoAlgSpa a que CtrlMov necesite el error de tarea sobre SE(3) y la sensibilidad del logaritmo. Ese requisito está justificado para linealizar control geométrico de pose: 1.0.0 expone `se3_log` y `se3_jl/jr`, pero no compone el error relativo de dos poses ni entrega `J_l^{-1}`/`J_r^{-1}` como operadores de primera clase. La versión 1.1.0 incorpora `vmar_geo_se3_pose_error`, `vmar_geo_se3_log_differential` y el transporte F; conserva A–E, los 107 símbolos previos, los 123 IDs previos, el ABI epoch 0 y el pin NumAlg 1.2.0. GEO-H03 sigue condicionado a un consumidor que exceda 16 factores.
+
+El contrato define `e=log(T_ref^{-1} T_actual)` con marcos destino/origen coincidentes. El diferencial entrega `J_l(e)^{-1}` o `J_r(e)^{-1}` según la perturbación del error relativo. Su carta principal admite norma angular menor que π y rechaza el corte π para la derivada. La aceptación 1.1.0 pasó en macOS: Release, ASan/UBSan, consumidor instalado, cotejo API/ABI, R CMD check y Python. La evidencia y el cierre directivo están en [contrato GEO-H02](docs/GEO_H02_1.1.0.md), [resultados](docs/RESULTADOS_GEO_H02.md), [acta de preparación de publicación](docs/ACTA_PUBLICACION_1.1.0.md) y [secuencia de aceptación](docs/SECUENCIA_ACEPTACION_1.1.0.md).
 
 ## Estado de publicación y validación
 
@@ -21,7 +27,9 @@ Motor C23 acumulativo A+B+C+D+E. NumAlg 1.2.0 es una dependencia independiente (
 | C | Movimiento, fuerza, inercia, energía y potencia espacial | 10 |
 | D | Proyección, proximidad, intersecciones, interpolación y sensibilidad | 29 |
 | E | Composición de transformaciones, Jacobianos y sensibilidad compuesta | 7 |
-| **Total** | | **123** |
+| F (1.1.0) | Error de pose SE(3) y diferencial del logaritmo | 2 |
+| **Total 1.0.0 publicada** | | **123** |
+| **Total 1.1.0** | | **125** |
 
 GeoAlgSpa especializa las operaciones algebraicas de NumAlg en geometría; la cinemática articulada corresponde a CinEstArt (MP-F4). Véase el [contrato de consumo MP-F4](docs/CONTRATO_CONSUMIDOR_MP_F4.md). Las transformaciones T_AB llevan coordenadas de B a A; se utilizan unidades SI, radianes, cuaterniones wxyz y twists en orden angular–lineal. Los dominios, tolerancias y límites se documentan en la especificación integral.
 
@@ -37,7 +45,7 @@ cd vMAR.GeoAlgSpa
 shasum -a 256 -c SHA256SUMS
 ```
 
-En Linux se puede utilizar `sha256sum -c SHA256SUMS`. El manifiesto de la rama verifica los archivos publicados con saltos de línea LF, salvo el propio manifiesto. Para reproducir el motor de referencia anterior a la revisión editorial, utilizar el commit indicado arriba; su manifiesto original corresponde al ZIP sellado, previo a la normalización de cinco CSV por Git. Para conservar las evidencias de una reproducción desde Terminal, establecer `VMAR_GEO_WORK` con la ruta de un directorio nuevo fuera del repositorio.
+Estos comandos recuperan la base publicada 1.0.0. La carpeta versionada para GEO-H02 1.1.0 incluye el manifiesto actualizado y las nuevas fuentes. En Linux se puede utilizar `sha256sum -c SHA256SUMS`. El manifiesto verifica los archivos con saltos de línea LF, salvo el propio manifiesto. Para reproducir el motor de referencia anterior a la revisión editorial, utilizar el commit indicado arriba; su manifiesto original corresponde al ZIP sellado, previo a la normalización de cinco CSV por Git. Para conservar las evidencias de una reproducción desde Terminal, establecer `VMAR_GEO_WORK` con la ruta de un directorio nuevo fuera del repositorio.
 
 ## Validación desde RStudio
 
@@ -64,14 +72,14 @@ export MACOSX_DEPLOYMENT_TARGET=15.7
 RUN_R=1 sh scripts/validar_mpf3final.sh
 ```
 
-`RUN_R=0` (por defecto) valida el motor sin R. Ajuste las rutas al entorno; en Linux no se necesita `MACOSX_DEPLOYMENT_TARGET`. Si clonó ambas bibliotecas en el mismo directorio, desde la raíz de GeoAlgSpa puede usar `export NUMALG_SOURCE="$(cd ../vMAR.NumAlg && pwd)"`. El script imprime la ruta de la biblioteca instalada y de las evidencias. Abra CMakeLists.txt en CLion; si NumAlg está instalado, configure `CMAKE_PREFIX_PATH` a su prefijo. El lock fuente de NumAlg y símbolos AD se comprueban en la reproducción; no se requiere NumPy/SciPy en ejecución matemática del motor. Instale/consuma mediante CMake `vmar::vmar_geoalgspa` y versión exacta 1.0.0, manteniendo NumAlg verificado. Consulte `examples/installed_consumer`.
+`RUN_R=0` (por defecto) valida el motor sin R. Ajuste las rutas al entorno; en Linux no se necesita `MACOSX_DEPLOYMENT_TARGET`. Si clonó ambas bibliotecas en el mismo directorio, desde la raíz de GeoAlgSpa puede usar `export NUMALG_SOURCE="$(cd ../vMAR.NumAlg && pwd)"`. El script imprime la ruta de la biblioteca instalada y de las evidencias. Abra CMakeLists.txt en CLion; si NumAlg está instalado, configure `CMAKE_PREFIX_PATH` a su prefijo. El lock fuente de NumAlg y símbolos AD se comprueban en la reproducción; no se requiere NumPy/SciPy en ejecución matemática del motor. El runner histórico `validar_mpf3final.sh` corresponde a la base 1.0.0; para el candidato 1.1.0 utilice su paquete CMake y el consumidor de `examples/installed_consumer`, que solicita la versión exacta 1.1.0. Mantenga NumAlg verificado.
 
 ## Consumo nativo C23
 
 Con ambas bibliotecas instaladas y sus prefijos disponibles en `CMAKE_PREFIX_PATH`:
 
 ```cmake
-find_package(vmar_geoalgspa 1.0.0 EXACT CONFIG REQUIRED)
+find_package(vmar_geoalgspa 1.1.0 EXACT CONFIG REQUIRED)
 # consumidor debe ser un target CMake ya definido.
 target_link_libraries(consumidor PRIVATE vmar::vmar_geoalgspa)
 ```

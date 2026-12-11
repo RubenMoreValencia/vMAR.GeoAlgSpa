@@ -1,3 +1,12 @@
+# 1.1.0 — GEO-H02 · MP-F5 preparación
+
+- Agrega error corporal de tarea SE(3), `log(T_ref^{-1} T_actual)`, y diferencial izquierda/derecha del logaritmo con cortes explícitos en la carta principal.
+- Añade el protocolo F con dos operaciones, wrappers C23/R/Python y pruebas de fronteras, derivación numérica local y errores de marco.
+- Preserva los protocolos A–E, las 107 firmas/símbolos anteriores, los 123 IDs previos, ABI epoch 0 y el lock NumAlg 1.2.0. GEO-H03 continúa condicionado a evidencia de un consumidor que exceda 16 factores.
+- Aceptación macOS comunicada: CTest Release 12/12, ASan/UBSan 12/12, consumidor instalado 2/2, API/ABI 113/113 símbolos y formas A–E/F 123/123 + 2/2, R CMD check `Status: OK` y Python 33/33. La preparación directiva y la trazabilidad de publicación se documentan en `docs/ACTA_PUBLICACION_1.1.0.md`.
+
+---
+
 # 1.0.0 — MP-F3-Final (published source)
 
 - Documentation review, 2026-12-09: clarify publication status, extend bilingual quickstart, update citation metadata and integrity manifest for the published LF-normalized tree. No changes to the mathematical engine, API/ABI or historical evidence. Original engine commit: `1c6c574d97b0c5f746fe0dadd7e5fcdbf14c7804`. Historical entries retain their original validation status.

@@ -261,6 +261,44 @@ class GeoAlgSpa:
         if status: raise GeometryError(status)
         return tuple(out)
 
+    def _bind_task(self):
+        if hasattr(self, "_f_eval"):
+            return
+        abi = self._lib.vmar_geo_f_abi
+        abi.argtypes = []; abi.restype = ct.c_uint32
+        if abi() != 10000: raise OSError("Incompatible GEO-H02 F protocol")
+        self._f_sizes = self._lib.vmar_geo_f_sizes
+        self._f_sizes.argtypes = [ct.c_int32, ct.POINTER(ct.c_size_t)]; self._f_sizes.restype = ct.c_int
+        self._f_eval = self._lib.vmar_geo_f_eval
+        pd = ct.POINTER(ct.c_double)
+        self._f_eval.argtypes = [ct.c_int32,pd,ct.c_size_t,pd,ct.c_size_t,pd,ct.c_size_t]
+        self._f_eval.restype = ct.c_int
+
+    def task_sizes(self, operation):
+        self._bind_task()
+        if operation not in TASK: raise ValueError(f"Unknown GEO-H02 operation: {operation}")
+        d=(ct.c_size_t*3)(); status=self._f_sizes(TASK[operation],d)
+        if status: raise GeometryError(status)
+        return tuple(d)
+
+    def task(self, operation, a, b):
+        ac,bc,oc=self.task_sizes(operation); a,b=tuple(a),tuple(b)
+        if len(a)!=ac or len(b)!=bc: raise ValueError("Invalid GEO-H02 dimensions")
+        aa=(ct.c_double*ac)(*a); bb=(ct.c_double*bc)(*b); out=(ct.c_double*oc)()
+        status=self._f_eval(TASK[operation],aa,ac,bb,bc,out,oc)
+        if status: raise GeometryError(status)
+        return tuple(out)
+
+    def se3_pose_error(self, reference, actual):
+        """Return log(reference^-1 actual); each pose is [R(9),p(3),to,from]."""
+        return self.task("se3_pose_error", reference, actual)
+
+    def se3_log_differential(self, xi, right=False):
+        """Return J_l(xi)^-1 or J_r(xi)^-1 for left/right perturbations."""
+        return self.task("se3_log_differential", xi, (1.0 if right else 0.0,))
+
+TASK={"se3_pose_error":1,"se3_log_differential":2}
+
 SPATIAL={name:i+1 for i,name in enumerate(("motion","force","cross_motion","cross_force","inertia","inertia_check","inertia_reframe","momentum","energy","power"))}
 
 GEOMETRY={'project_line2': 1, 'project_line3': 2, 'project_segment2': 3, 'project_segment3': 4, 'project_plane2': 5, 'project_plane3': 6, 'lines2': 7, 'lines3': 8, 'segments2': 9, 'line_plane3': 10, 'planes3': 11, 'interp_so2': 12, 'interp_so3': 13, 'interp_se2': 14, 'interp_se3': 15, 'jac_line2': 16, 'jac_line3': 17, 'jac_segment2': 18, 'jac_segment3': 19, 'jac_plane2': 20, 'jac_plane3': 21, 'point_jacobian': 22, 'point_tangents3': 23, 'point_tangents6': 24, 'segment_pair2': 25, 'segment_pair3': 26, 'line_condition2': 27, 'line_condition3': 28, 'interp_quat': 29}

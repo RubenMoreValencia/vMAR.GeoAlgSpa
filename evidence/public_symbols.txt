@@ -24,6 +24,10 @@ vmar_geo_e_abi
 vmar_geo_e_bridge
 vmar_geo_e_eval
 vmar_geo_e_sizes
+vmar_geo_f_abi
+vmar_geo_f_bridge
+vmar_geo_f_eval
+vmar_geo_f_sizes
 vmar_geo_interpolate
 vmar_geo_lie_ad
 vmar_geo_lie_hat
@@ -62,6 +66,8 @@ vmar_geo_se3_exp
 vmar_geo_se3_identity
 vmar_geo_se3_inverse
 vmar_geo_se3_log
+vmar_geo_se3_log_differential
+vmar_geo_se3_pose_error
 vmar_geo_segment_pair
 vmar_geo_segments2
 vmar_geo_skew3

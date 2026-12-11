@@ -5,7 +5,7 @@ title: "vMAR.GeoAlgSpa: geometría algebraica y espacial nativa del ecosistema v
 authors:
   - family-names: "More Valencia"
     given-names: "Rubén Alexander"
-version: 1.0.0
+version: 1.1.0
 license: MIT
 repository-code: "https://github.com/RubenMoreValencia/vMAR.GeoAlgSpa"
-abstract: "Biblioteca C23 de fundamentos vectoriales, tensores, rotaciones, cuaterniones, grupos geométricos y álgebras de Lie, álgebra espacial que reutiliza vMAR.NumAlg 1.2.0, con consumidores R y Python. MP-F3-Final 1.0.0, con geometría diferencial y composición operacional; código fuente publicado."
+abstract: "Biblioteca C23 de fundamentos vectoriales, tensores, rotaciones, cuaterniones, grupos geométricos y álgebras de Lie, álgebra espacial que reutiliza vMAR.NumAlg 1.2.0, con consumidores R y Python. vMAR.GeoAlgSpa 1.1.0 incorpora el error de pose SE(3) y el diferencial del logaritmo (GEO-H02)."

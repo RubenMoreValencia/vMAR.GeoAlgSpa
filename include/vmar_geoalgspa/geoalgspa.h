@@ -5,7 +5,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-/* vMAR.GeoAlgSpa 1.0.0; native ABI epoch 0 retained. binary64, row-major, column vectors.
+/* vMAR.GeoAlgSpa 1.1.0; additive GEO-H02, native ABI epoch 0 retained. binary64, row-major, column vectors.
    T_AB maps coordinates from frame B to frame A; all frame ids are nonzero.
    SO3 active right-handed rotations, quaternion scalar-first [w,x,y,z].
    Twist [w_x,w_y,w_z,v_x,v_y,v_z], spatial ordering (angular first).
@@ -191,6 +191,20 @@ uint32_t vmar_geo_b_abi(void);
 vmar_geo_status vmar_geo_b_sizes(int32_t op,size_t counts[3]);
 vmar_geo_status vmar_geo_b_eval(int32_t op,const double *a,size_t ac,const double *b,size_t bc,double *out,size_t oc);
 void vmar_geo_b_bridge(int *op,double *a,int *ac,double *b,int *bc,double *out,int *oc,int *status);
+/* MP-F5 preparation: task-space pose error and differential of the SE(3) log.
+   Error is log(reference^{-1} actual), in the reference source frame. Both
+   poses must have identical source and destination frame IDs. For dlog,
+   right=0 maps left-trivialized perturbations with J_l(xi)^{-1}; right=1
+   maps right-trivialized perturbations with J_r(xi)^{-1}. The principal
+   chart accepts angular norm < pi; dlog rejects the pi branch cut and values
+   outside the principal chart. Outputs are staged and unchanged on error. */
+vmar_geo_status vmar_geo_se3_pose_error(const vmar_geo_se3 *reference,const vmar_geo_se3 *actual,double out[6]);
+vmar_geo_status vmar_geo_se3_log_differential(const double xi[6],int right,double out[36]);
+/* Additive F transport. SE3 input layout: R[9], p[3], to, from. */
+uint32_t vmar_geo_f_abi(void);
+vmar_geo_status vmar_geo_f_sizes(int32_t op,size_t counts[3]);
+vmar_geo_status vmar_geo_f_eval(int32_t op,const double *a,size_t ac,const double *b,size_t bc,double *out,size_t oc);
+void vmar_geo_f_bridge(int *op,double *a,int *ac,double *b,int *bc,double *out,int *oc,int *status);
 #ifdef __cplusplus
 }
 #endif

@@ -8,7 +8,7 @@ root=Path(sys.argv[1]).resolve()
 lock=Path(__file__).resolve().parents[1]/'docs/NUMALG_SOURCE_LOCK.csv'
 failures=0
 count=0
-print('revision=695af3e311f42e9b931d9541d01bc447bd61f5cf')
+print('revision=3f358526315363b17569ae3a00ba37a810f92695')
 for row in csv.DictReader(lock.open(encoding='utf-8')):
     p=root/row['path']
     if p.is_file():

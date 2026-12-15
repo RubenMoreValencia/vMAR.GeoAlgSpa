@@ -122,3 +122,36 @@ geo_catalogo_lie <- function() {
   data.frame(operacion=rownames(.geo_catalogo_b), id=seq_len(nrow(.geo_catalogo_b)),
     a=.geo_catalogo_b[,1L], b=.geo_catalogo_b[,2L], salida=.geo_catalogo_b[,3L], row.names=NULL)
 }
+
+#' Jacobiano de Lie calculado con la exponencial matricial de NumAlg 1.3.0
+#'
+#' Esta ruta aditiva calcula \code{phi1(+-ad(x))} mediante la exponencial de
+#' una matriz por bloques. Usa el mismo motor C23 que las demás operaciones.
+#' @param grupo Uno de \code{"so2"}, \code{"so3"}, \code{"se2"} o \code{"se3"}.
+#' @param x Coordenadas del álgebra: 1, 3, 3 o 6 valores, respectivamente.
+#' @param right Si es \code{TRUE}, calcula el Jacobiano derecho; de otro modo,
+#'   calcula el izquierdo.
+#' @return Matriz cuadrada en orden por filas, devuelta como matriz R.
+#' @export
+geo_lie_jacobian_h <- function(grupo, x, right=FALSE) {
+  grupos <- c(so2=1L, so3=2L, se2=3L, se3=4L)
+  if (length(grupo)!=1L || is.na(grupo) || !grupo %in% names(grupos))
+    stop("Grupo Lie desconocido.")
+  if (!is.logical(right) || length(right)!=1L || is.na(right))
+    stop("right debe ser un valor l\u00f3gico \u00fanico.")
+  g <- unname(grupos[[grupo]])
+  x <- .geo_plano(x)
+  dims <- c(1L,3L,3L,6L); n <- dims[g]
+  if (length(x)!=n) stop("Dimensiones incompatibles con el grupo Lie.")
+  .geo_lista()
+  q <- .C(C_geo_h_sizes, group=as.integer(g), matrix_doubles=integer(1L),
+          workspace_doubles=integer(1L), status=integer(1L))
+  if (q$status!=0L) stop("Estado C23 vMAR.GeoAlgSpa: ", q$status)
+  z <- .C(C_geo_h, group=as.integer(g), x=x, xc=as.integer(n),
+          right=as.integer(isTRUE(right)), out=double(q$matrix_doubles),
+          oc=as.integer(q$matrix_doubles), workspace=double(q$workspace_doubles),
+          workspace_capacity=as.integer(q$workspace_doubles), budget=4096L,
+          status=integer(1L), NAOK=TRUE)
+  if (z$status!=0L) stop("Estado C23 vMAR.GeoAlgSpa: ", z$status)
+  matrix(z$out,n,n,byrow=TRUE)
+}

@@ -1,9 +1,9 @@
-# Expediente GEO-H02 — vMAR.GeoAlgSpa 1.1.0
+# Expediente GEO-H02 — vMAR.GeoAlgSpa 1.1.0 candidata
 
 **Proyecto:** preparación MP-F5 antes de CtrlMov MP-F6  
 **Base:** vMAR.GeoAlgSpa 1.0.0, revisión publicada `1c6c574d97b0c5f746fe0dadd7e5fcdbf14c7804`  
 **Dependencia conservada:** vMAR.NumAlg 1.2.0, revisión `695af3e311f42e9b931d9541d01bc447bd61f5cf`  
-**Estado:** gates funcionales aceptados en macOS 15.7.9: Release, ASan/UBSan, consumidor instalado, cotejo API/ABI, R CMD check y Python PASS. La aceptación de los hashes del paquete formal también se verificó; la publicación remota corresponde al autor mediante GitHub Desktop.
+**Estado:** aceptación funcional reportada en macOS 15.7.9: Release, ASan/UBSan, consumidor instalado, cotejo API/ABI, R CMD check y Python PASS. Pendientes: auditoría SHA-256 del árbol exacto y revisión del diff antes de publicar.
 
 ## Decisión de alcance
 
@@ -43,7 +43,7 @@ El cálculo de la matriz diferencial inversa factoriza el Jacobiano 6×6 con LU 
 | `vmar_geo_se3_pose_error` | F/1 | `(14,14,6)` | `log(T_ref^{-1} T_actual)` |
 | `vmar_geo_se3_log_differential` | F/2 | `(6,1,36)` | `J_l^{-1}` o `J_r^{-1}` según selector |
 
-El transporte F usa ABI `10000` como protocolo independiente; no incrementa ni redefine el ABI de A–E. La suma es 113 símbolos C23 (107 anteriores preservados y seis nuevos de API/transporte) y 125 IDs FFI (123 anteriores y dos F nuevos). El lock de 113 símbolos y las 125 operaciones está registrado en `evidence/public_symbols.txt` y `docs/FFI_F_1_0_LOCK.csv`; el cotejo reportado en macOS dio 113/113 símbolos, 123/123 formas A–E y 2/2 formas F.
+El transporte F usa ABI `10000` como protocolo independiente; no incrementa ni redefine el ABI de A–E. La suma candidata es 113 símbolos C23 (107 anteriores preservados y seis nuevos de API/transporte) y 125 IDs FFI (123 anteriores y dos F nuevos). El lock de 113 símbolos y las 125 operaciones está registrado en `evidence/public_symbols.txt` y `docs/FFI_F_1_0_LOCK.csv`; el cotejo reportado en macOS dio 113/113 símbolos, 123/123 formas A–E y 2/2 formas F.
 
 ## Validación y estado de gates
 

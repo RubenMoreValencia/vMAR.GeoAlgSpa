@@ -1,17 +1,24 @@
-# vMAR.GeoAlgSpa · 1.1.0 — GEO-H02 · MP-F5 preparación
+# vMAR.GeoAlgSpa · candidato 1.2.0 — integración NA-H · base GEO-H02 1.1.0
 
 **Geometría algebraica y espacial nativa · Filosofía DSNeuralRNAS**  
 Dr. Rubén Alexander More Valencia · Universidad Nacional de Piura, Perú.
 
 [English](README.en.md) · [Especificación integral](docs/SPEC_GeoAlgSpa_1.0.0.md) · [API/ABI](docs/API_ABI_1.0.0.md) · [Publicación](docs/GUIA_PUBLICACION_GITHUB_DESKTOP.md)
 
-Motor C23 acumulativo A+B+C+D+E+F. NumAlg 1.2.0 es una dependencia independiente (revisión `695af3e311f42e9b931d9541d01bc447bd61f5cf`). GeoAlgSpa aporta fundamentos geométricos, cuaterniones y rotaciones, SO/SE, Lie, adjuntos, álgebra espacial, geometría diferencial, composición y proximidad. NumAlg aporta álgebra y NA-AD-01; R y Python son consumidores nativos, no motores alternativos. La versión publicada 1.0.0 preserva 107 símbolos y 123 operaciones A–E. La versión 1.1.0 agrega seis símbolos de interfaz y dos operaciones F para GEO-H02: 113 símbolos y 125 operaciones; conserva A–E, SOVERSION=0 y NumAlg 1.2.0. API tipada: 1..16 poses y 1..16 tangentes; FFI E: tres poses y tres/seis tangentes. No implementa cinemática articulada, dinámica multicuerpo, predicados exactos ni colisiones continuas.
+## Candidato de integración 1.2.0 — NumAlg 1.3.0
+
+La rama local `integration/numalg-1.3.0-geoalgspa-1.2.0` incorpora una operación aditiva `geo_lie_jacobian_h` para calcular los Jacobianos izquierdo/derecho de SO(2), SO(3), SE(2) y SE(3) mediante la exponencial matricial NA-H de NumAlg 1.3.0. La traza fija proveedor `vMAR.NumAlg` en `3f358526315363b17569ae3a00ba37a810f92695`; los blobs consumidos se registran en `docs/NUMALG_SOURCE_LOCK.csv`. El cálculo usa memoria de trabajo suministrada por quien llama; no requiere la FFI con `malloc` de NumAlg.
+
+La ruta nueva preserva los símbolos y resultados existentes de B (incluido `geo_lie_jacobian`), agrega un puente G con ABI 10000 y mantiene SOVERSION 0. CMake exige NA-AD-01 más NA-H. Los wrappers R/Python llaman al mismo C23; no implementan el algoritmo matemático. Esta rama es **candidata sin aceptación ejecutada ni publicación**: las validaciones indicadas en `docs/INTEGRACION_NUMALG_1.3.0.md` quedan pendientes. Los resultados históricos de 1.1.0 que siguen abajo corresponden a esa versión, no a este candidato.
+
+
+Motor C23 acumulativo A+B+C+D+E. NumAlg 1.2.0 es una dependencia independiente (revisión `695af3e311f42e9b931d9541d01bc447bd61f5cf`). GeoAlgSpa aporta fundamentos geométricos, cuaterniones y rotaciones, SO/SE, Lie, adjuntos, álgebra espacial, geometría diferencial, composición y proximidad. NumAlg aporta álgebra y NA-AD-01; R y Python son consumidores nativos, no motores alternativos. La versión publicada 1.0.0 preserva 107 símbolos y 123 operaciones A–E. La candidata 1.1.0 agrega seis símbolos de interfaz y dos operaciones F para GEO-H02, con lo que prevé 113 símbolos y 125 operaciones; conserva A–E, SOVERSION=0 y NumAlg 1.2.0. API tipada: 1..16 poses y 1..16 tangentes; FFI E: tres poses y tres/seis tangentes. No implementa cinemática articulada, dinámica multicuerpo, predicados exactos ni colisiones continuas.
 
 ## Preparación de escalabilidad 1.1.0 — GEO-H02
 
-La directiva DEH condiciona una extensión de GeoAlgSpa a que CtrlMov necesite el error de tarea sobre SE(3) y la sensibilidad del logaritmo. Ese requisito está justificado para linealizar control geométrico de pose: 1.0.0 expone `se3_log` y `se3_jl/jr`, pero no compone el error relativo de dos poses ni entrega `J_l^{-1}`/`J_r^{-1}` como operadores de primera clase. La versión 1.1.0 incorpora `vmar_geo_se3_pose_error`, `vmar_geo_se3_log_differential` y el transporte F; conserva A–E, los 107 símbolos previos, los 123 IDs previos, el ABI epoch 0 y el pin NumAlg 1.2.0. GEO-H03 sigue condicionado a un consumidor que exceda 16 factores.
+La directiva DEH condiciona una extensión de GeoAlgSpa a que CtrlMov necesite el error de tarea sobre SE(3) y la sensibilidad del logaritmo. Ese requisito está justificado para linealizar control geométrico de pose: 1.0.0 expone `se3_log` y `se3_jl/jr`, pero no compone el error relativo de dos poses ni entrega `J_l^{-1}`/`J_r^{-1}` como operadores de primera clase. La candidata agrega `vmar_geo_se3_pose_error` y `vmar_geo_se3_log_differential` y el transporte F; conserva A–E, los 107 símbolos previos, los 123 IDs previos, el ABI epoch 0 y el pin NumAlg 1.2.0. GEO-H03 sigue condicionado a un consumidor que exceda 16 factores.
 
-El contrato define `e=log(T_ref^{-1} T_actual)` con marcos destino/origen coincidentes. El diferencial entrega `J_l(e)^{-1}` o `J_r(e)^{-1}` según la perturbación del error relativo. Su carta principal admite norma angular menor que π y rechaza el corte π para la derivada. La aceptación 1.1.0 pasó en macOS: Release, ASan/UBSan, consumidor instalado, cotejo API/ABI, R CMD check y Python. La evidencia y el cierre directivo están en [contrato GEO-H02](docs/GEO_H02_1.1.0.md), [resultados](docs/RESULTADOS_GEO_H02.md), [acta de preparación de publicación](docs/ACTA_PUBLICACION_1.1.0.md) y [secuencia de aceptación](docs/SECUENCIA_ACEPTACION_1.1.0.md).
+El contrato define `e=log(T_ref^{-1} T_actual)` con marcos destino/origen coincidentes. El diferencial entrega `J_l(e)^{-1}` o `J_r(e)^{-1}` según la perturbación del error relativo. Su carta principal admite norma angular menor que π y rechaza el corte π para la derivada. Los gates comunicados en macOS pasaron: Release, ASan/UBSan, consumidor instalado, cotejo API/ABI, R CMD check y Python. Antes de publicar falta la auditoría SHA-256 del árbol exacto y revisar el diff. Véase [contrato GEO-H02](docs/GEO_H02_1.1.0.md), [resultados](docs/RESULTADOS_GEO_H02.md) y la [secuencia de aceptación macOS/CLion/RStudio](docs/SECUENCIA_ACEPTACION_1.1.0.md).
 
 ## Estado de publicación y validación
 
@@ -27,9 +34,9 @@ El contrato define `e=log(T_ref^{-1} T_actual)` con marcos destino/origen coinci
 | C | Movimiento, fuerza, inercia, energía y potencia espacial | 10 |
 | D | Proyección, proximidad, intersecciones, interpolación y sensibilidad | 29 |
 | E | Composición de transformaciones, Jacobianos y sensibilidad compuesta | 7 |
-| F (1.1.0) | Error de pose SE(3) y diferencial del logaritmo | 2 |
+| F (candidata 1.1.0) | Error de pose SE(3) y diferencial del logaritmo | 2 |
 | **Total 1.0.0 publicada** | | **123** |
-| **Total 1.1.0** | | **125** |
+| **Total candidata 1.1.0** | | **125** |
 
 GeoAlgSpa especializa las operaciones algebraicas de NumAlg en geometría; la cinemática articulada corresponde a CinEstArt (MP-F4). Véase el [contrato de consumo MP-F4](docs/CONTRATO_CONSUMIDOR_MP_F4.md). Las transformaciones T_AB llevan coordenadas de B a A; se utilizan unidades SI, radianes, cuaterniones wxyz y twists en orden angular–lineal. Los dominios, tolerancias y límites se documentan en la especificación integral.
 
@@ -45,7 +52,7 @@ cd vMAR.GeoAlgSpa
 shasum -a 256 -c SHA256SUMS
 ```
 
-Estos comandos recuperan la base publicada 1.0.0. La carpeta versionada para GEO-H02 1.1.0 incluye el manifiesto actualizado y las nuevas fuentes. En Linux se puede utilizar `sha256sum -c SHA256SUMS`. El manifiesto verifica los archivos con saltos de línea LF, salvo el propio manifiesto. Para reproducir el motor de referencia anterior a la revisión editorial, utilizar el commit indicado arriba; su manifiesto original corresponde al ZIP sellado, previo a la normalización de cinco CSV por Git. Para conservar las evidencias de una reproducción desde Terminal, establecer `VMAR_GEO_WORK` con la ruta de un directorio nuevo fuera del repositorio.
+Estos comandos recuperan la base publicada 1.0.0; no contienen la candidata 1.1.0 de esta entrega. El paquete candidato adjunto incluye el manifiesto actualizado y las nuevas fuentes. En Linux se puede utilizar `sha256sum -c SHA256SUMS`. El manifiesto verifica los archivos con saltos de línea LF, salvo el propio manifiesto. Para reproducir el motor de referencia anterior a la revisión editorial, utilizar el commit indicado arriba; su manifiesto original corresponde al ZIP sellado, previo a la normalización de cinco CSV por Git. Para conservar las evidencias de una reproducción desde Terminal, establecer `VMAR_GEO_WORK` con la ruta de un directorio nuevo fuera del repositorio.
 
 ## Validación desde RStudio
 

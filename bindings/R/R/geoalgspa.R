@@ -30,6 +30,10 @@ geo_abrir <- function(ruta = Sys.getenv("VMAR_GEOALGSPA_LIB")) {
   f <- lapply(c("vmar_geo_f_bridge", "vmar_geo_f_abi"),
               function(n) getNativeSymbolInfo(n, PACKAGE = dll)$address)
   .Call(C_geo_bind_f, f[[1L]], f[[2L]])
+  h <- lapply(c("vmar_geo_lie_jacobian_h_workspace_bridge",
+                "vmar_geo_lie_jacobian_h_bridge", "vmar_geo_h_abi"),
+              function(n) getNativeSymbolInfo(n, PACKAGE = dll)$address)
+  .Call(C_geo_bind_h, h[[1L]], h[[2L]], h[[3L]])
   .geo_dll$info <- dll
   .geo_dll$ruta <- ruta
   invisible(dll)

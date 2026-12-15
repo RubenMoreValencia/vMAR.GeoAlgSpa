@@ -2,6 +2,7 @@
 #define VMAR_GEO_INTERNAL_H
 #include <vmar_geoalgspa/geoalgspa.h>
 #include <vmar_numalg/numalg.h>
+#include <vmar_numalg/dynamics.h>
 #include <math.h>
 #include <float.h>
 #include <string.h>

@@ -1,0 +1,7 @@
+provider=vMAR.NumAlg
+version=1.3.0
+git_commit=3f358526315363b17569ae3a00ba37a810f92695
+repository=https://github.com/RubenMoreValencia/vMAR.NumAlg
+interfaces=NA-AD-01,NA-H
+source_blob_manifest=NUMALG_SOURCE_LOCK.csv
+status=integration candidate; acceptance pending

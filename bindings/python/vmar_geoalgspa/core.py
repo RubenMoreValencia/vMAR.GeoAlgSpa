@@ -120,6 +120,57 @@ class GeoAlgSpa:
             raise GeometryError(status)
         return tuple(zz)
 
+    def lie_jacobian_h(self, group, x, right=False, iteration_budget=4096):
+        """Evaluate a Lie Jacobian through NumAlg 1.3.0 NA-H.
+
+        Returns a flat row-major tuple. ``group`` is ``so2``, ``so3``,
+        ``se2`` or ``se3``; angular coordinates are in radians. This additive
+        path uses caller-owned buffers and leaves the legacy B API unchanged.
+        """
+        groups = {"so2": (1, 1), "so3": (2, 3), "se2": (3, 3), "se3": (4, 6)}
+        if group not in groups:
+            raise ValueError("group must be one of so2, so3, se2, se3")
+        if not isinstance(right, bool):
+            raise ValueError("right must be bool")
+        if (not isinstance(iteration_budget, int) or iteration_budget <= 0
+                or iteration_budget > 2147483647):
+            raise ValueError("iteration_budget must be an integer in 1..2147483647")
+        code, n = groups[group]
+        x = tuple(x)
+        if len(x) != n:
+            raise ValueError(f"{group} expects {n} algebra coordinates")
+        try:
+            abi = self._lib.vmar_geo_h_abi
+            query = self._lib.vmar_geo_lie_jacobian_h_workspace_bridge
+            run = self._lib.vmar_geo_lie_jacobian_h_bridge
+        except AttributeError as exc:
+            raise OSError("This operation requires vMAR.GeoAlgSpa 1.2.0 and NumAlg 1.3.0") from exc
+        p_int = ct.POINTER(ct.c_int)
+        p_double = ct.POINTER(ct.c_double)
+        abi.argtypes = []
+        abi.restype = ct.c_uint32
+        if abi() != 10000:
+            raise OSError("Incompatible GeoAlgSpa H FFI protocol")
+        query.argtypes = [p_int, p_int, p_int, p_int]
+        query.restype = None
+        run.argtypes = [p_int, p_double, p_int, p_int, p_double, p_int,
+                        p_double, p_int, p_int, p_int]
+        run.restype = None
+        cgroup, out_n, work_n, status = ct.c_int(code), ct.c_int(), ct.c_int(), ct.c_int(-1)
+        query(ct.byref(cgroup), ct.byref(out_n), ct.byref(work_n), ct.byref(status))
+        if status.value:
+            raise GeometryError(status.value)
+        aa = (ct.c_double * n)(*x)
+        out = (ct.c_double * out_n.value)()
+        workspace = (ct.c_double * work_n.value)()
+        xc, right_c, oc = ct.c_int(n), ct.c_int(int(right)), ct.c_int(out_n.value)
+        wc, budget, status = ct.c_int(work_n.value), ct.c_int(iteration_budget), ct.c_int(-1)
+        run(ct.byref(cgroup), aa, ct.byref(xc), ct.byref(right_c), out,
+            ct.byref(oc), workspace, ct.byref(wc), ct.byref(budget), ct.byref(status))
+        if status.value:
+            raise GeometryError(status.value)
+        return tuple(out)
+
     def cross3(self, a, b):
         """Right-handed vector product."""
         return self.fundamental("cross3", a, b)

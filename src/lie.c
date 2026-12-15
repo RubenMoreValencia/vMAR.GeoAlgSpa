@@ -121,3 +121,52 @@ vmar_geo_status vmar_geo_lie_jacobian(vmar_geo_group g,const double *x,size_t xc
     if(!finite_arr(j,nn))return VMAR_GEO_ERR_RANGE;
     memcpy(out,j,nn*sizeof(double));return VMAR_GEO_OK;
 }
+
+vmar_geo_status vmar_geo_lie_jacobian_h_workspace(vmar_geo_group g,
+    size_t *matrix_doubles,size_t *workspace_doubles,size_t *index_entries){
+    if(!matrix_doubles||!workspace_doubles||!index_entries)return VMAR_GEO_ERR_ARGUMENT;
+    size_t n=dim(g);if(!n)return VMAR_GEO_ERR_ARGUMENT;
+    size_t sizes[4];NTRY(vmar_nah_layout(VMAR_NAH_EXPM,2*n,2*n,sizes));
+    if(sizes[1]>SIZE_MAX-sizes[2])return VMAR_GEO_ERR_CAPACITY;
+    *matrix_doubles=n*n;
+    *workspace_doubles=sizes[1]+sizes[2];
+    *index_entries=sizes[3];
+    return VMAR_GEO_OK;
+}
+
+vmar_geo_status vmar_geo_lie_jacobian_h(vmar_geo_group g,const double *x,size_t xc,
+    int right,double *out,size_t oc,double *workspace,size_t workspace_capacity,
+    size_t *index_workspace,size_t index_capacity,size_t iteration_budget){
+    size_t n=dim(g),nn=n*n;
+    if(!workspace||!index_workspace)return VMAR_GEO_ERR_ARGUMENT;
+    GTRY(shapes(g,x,xc,out,oc,n,nn));
+    if(right!=0&&right!=1)return VMAR_GEO_ERR_ARGUMENT;
+    if(!iteration_budget||iteration_budget==SIZE_MAX)return VMAR_GEO_ERR_ARGUMENT;
+    double theta;
+    if(g==VMAR_GEO_SO3||g==VMAR_GEO_SE3)GTRY(length(x,3,&theta));
+    else theta=fabs(x[0]);
+    if(theta>2*acos(-1.0))return VMAR_GEO_ERR_RANGE;
+    size_t sizes[4],required_matrix,required_workspace,required_indices;
+    GTRY(vmar_geo_lie_jacobian_h_workspace(g,&required_matrix,&required_workspace,&required_indices));
+    (void)required_matrix;
+    if(workspace_capacity<required_workspace||index_capacity<required_indices)
+        return VMAR_GEO_ERR_CAPACITY;
+
+    size_t block_n=2*n,block_d=block_n*block_n;
+    NTRY(vmar_nah_layout(VMAR_NAH_EXPM,block_n,block_n,sizes));
+    double ad[36],block[144]={0},jacobian[36];
+    GTRY(vmar_geo_lie_ad(g,x,xc,ad,nn));
+    for(size_t i=0;i<n;i++)for(size_t j=0;j<n;j++)
+        block[i*block_n+j]=right?-ad[i*n+j]:ad[i*n+j];
+    for(size_t i=0;i<n;i++)block[i*block_n+n+i]=1.0;
+
+    double *staged=workspace;
+    vmar_na_work work={{workspace+sizes[1],sizes[2]},index_workspace,sizes[3]};
+    NTRY(vmar_nah_run(VMAR_NAH_EXPM,block_n,block_n,iteration_budget,
+        block,block_d,staged,sizes[1],work));
+    for(size_t i=0;i<n;i++)for(size_t j=0;j<n;j++)
+        jacobian[i*n+j]=staged[i*block_n+n+j];
+    if(!finite_arr(jacobian,nn))return VMAR_GEO_ERR_RANGE;
+    memcpy(out,jacobian,nn*sizeof(double));
+    return VMAR_GEO_OK;
+}

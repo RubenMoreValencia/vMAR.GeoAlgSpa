@@ -1,4 +1,4 @@
-# Addendum API/ABI — vMAR.GeoAlgSpa 1.1.0
+# Addendum API/ABI — vMAR.GeoAlgSpa 1.1.0 candidata
 
 Este addendum amplía vMAR.GeoAlgSpa 1.0.0. Los protocolos A–E, sus 123 operaciones, sus formas, contratos y símbolos permanecen sin cambios. Se conserva `SOVERSION=0` y el ABI nativo anterior. La dependencia NumAlg permanece fijada en 1.2.0.
 

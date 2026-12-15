@@ -1,8 +1,8 @@
 path,git_blob_sha1
-CMakeLists.txt,2c339421042fb343381e9666bf8d92c4c96914ea
+CMakeLists.txt,865d9a5aef265021ffacd4684d952660bbf7803c
 LICENSE,542f787e4843b8eb1c3b26a504705b29291cd02f
 cmake/vmar_numalgConfig.cmake,871cd9c9196df42ac8d804efb3d735574e6be032
-include/vmar_numalg/numalg.h,050ce433ceecebb92c2d16428ba433c5f3d73983
+include/vmar_numalg/numalg.h,cca190bf7a76173ad4dd371ee1369092c114c931
 include/vmar_numalg/vector.h,f246c844dbebd7f9cbf1d25b6c767eefd2ee165c
 include/vmar_numalg/matrix.h,02e20624992bdaf94f83ba578d8f95fc74c676c9
 include/vmar_numalg/differential.h,65b88e29a1b556298f36ddb2bbb74bea35540ca0
@@ -14,7 +14,7 @@ include/vmar_numalg/status.h,fa9cef70467df3bc7434d3cc9ee412ef322ed450
 include/vmar_numalg/diagnostics.h,ab4f808dd396cab5a0cf02ea762d9b1ae4326b3a
 include/vmar_numalg/linear.h,da4cb4fe191636a1f55cf3797151627edace1f0f
 include/vmar_numalg/ffi.h,76e78d45bdd00971f8f8aad68d33a13506bbeeeb
-src/differential.c,c3a0a3b40b3ad1d79e345e62f80aa24cceafafa1
+src/differential.c,acab4a0dad915272f68935244b86614610a7bc0e
 src/exact.c,f96ae88caede5e9273b5ac38e1b21cd49bdd79d5
 src/exact.h,ffe6c87de0a3546c66771dbc89becf0099068bc2
 src/ffi.c,05d6c4b5d54a732b970a6274a6f345e877188734
@@ -25,3 +25,5 @@ src/linear_internal.h,49c8cc66f2a7dc8b6ee32a291799fc2ea25bb46c
 src/numalg.c,287161aabec71edbe68858b8586416abcdf817c4
 src/spectral.c,82afd4d3789060a55b3672a6a6ca06c9a8b9e22a
 src/spectral_scaled.h,818d703314bcd2df5cc9fab7de3658f6e18369a3
+include/vmar_numalg/dynamics.h,f534167ab00845729d4be4ac18364d818463c8b8
+src/dynamics.c,91c3060aa6fb3469516f77f263e24afcdfc21f96

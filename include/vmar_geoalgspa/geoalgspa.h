@@ -5,7 +5,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-/* vMAR.GeoAlgSpa 1.1.0; additive GEO-H02, native ABI epoch 0 retained. binary64, row-major, column vectors.
+/* vMAR.GeoAlgSpa 1.2.0; NumAlg 1.3.0 Lie-Jacobian integration, native ABI epoch 0 retained. binary64, row-major, column vectors.
    T_AB maps coordinates from frame B to frame A; all frame ids are nonzero.
    SO3 active right-handed rotations, quaternion scalar-first [w,x,y,z].
    Twist [w_x,w_y,w_z,v_x,v_y,v_z], spatial ordering (angular first).
@@ -142,6 +142,22 @@ vmar_geo_status vmar_geo_lie_vee(vmar_geo_group g,const double *x,size_t xc,doub
 vmar_geo_status vmar_geo_lie_ad(vmar_geo_group g,const double *x,size_t xc,double *out,size_t oc);
 /* right=0 left, right=1 right; other values rejected. */
 vmar_geo_status vmar_geo_lie_jacobian(vmar_geo_group g,const double *x,size_t xc,int right,double *out,size_t oc);
+/* NA-H integration: evaluate phi1(±ad_x) from NumAlg 1.3.0 matrix exp.
+   The workspace query returns matrix output doubles, total double scratch
+   (staged NumAlg output + real work), and index entries. Caller owns all
+   buffers; no heap allocation. Existing B operations remain unchanged. */
+vmar_geo_status vmar_geo_lie_jacobian_h_workspace(vmar_geo_group g,
+    size_t *matrix_doubles,size_t *workspace_doubles,size_t *index_entries);
+vmar_geo_status vmar_geo_lie_jacobian_h(vmar_geo_group g,const double *x,size_t xc,
+    int right,double *out,size_t oc,double *workspace,size_t workspace_capacity,
+    size_t *index_workspace,size_t index_capacity,size_t iteration_budget);
+/* Independent additive G bridge; ABI 10000. Integer bridges support R .C. */
+uint32_t vmar_geo_h_abi(void);
+void vmar_geo_lie_jacobian_h_workspace_bridge(int *group,int *matrix_doubles,
+    int *workspace_doubles,int *status);
+void vmar_geo_lie_jacobian_h_bridge(int *group,double *x,int *xc,int *right,
+    double *out,int *oc,double *workspace,int *workspace_capacity,
+    int *iteration_budget,int *status);
 /* B FFI poses: SE2=[c,s,px,py,to,from], SE3=[R(row-major),p,to,from].
    Frame IDs are exactly representable positive uint32 values in double slots.
    exp takes [to,from] as second input, identity takes [frame]. */

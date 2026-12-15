@@ -1,0 +1,50 @@
+{
+  "biblioteca": "vMAR.GeoAlgSpa",
+  "version": "1.2.0",
+  "estado": "aceptacion_local",
+  "numalg_version": "1.3.0",
+  "numalg_commit": "3f358526315363b17569ae3a00ba37a810f92695",
+  "geo_commit_antes_del_cierre": "95d356bb66383f37cfacebe3fb3bf129b4953cc4",
+  "ctest_aprobados": {
+    "release_numalg": 18,
+    "release_geo": 12,
+    "consumidor": 2,
+    "sanitizado_numalg": 18,
+    "sanitizado_geo": 12
+  },
+  "r_cmd_check": "OK",
+  "r_jacobianos_b_h": 32,
+  "python_unittest": 33,
+  "python_jacobianos_b_h": 32,
+  "c_jacobianos_b_h": 24,
+  "simbolos_publicos": 118,
+  "contratos_ffi_a_f": 125,
+  "abi_ffi_g": 10000,
+  "oraculo_casos": 64,
+  "oraculo_error_max_b": 2.220446049250313e-16,
+  "oraculo_error_max_h": 2.220446049250313e-16,
+  "oraculo_tolerancia": 5e-12,
+  "limites_angulares": "8/8",
+  "cabeceras_preservadas_textualmente": [
+    "include/vmar_geoalgspa/geoalgspa.h",
+    "include/vmar_geoalgspa/geometry.h",
+    "include/vmar_geoalgspa/integration.h",
+    "include/vmar_geoalgspa/spatial.h"
+  ],
+  "sha256_logs_originales": {
+    "release_numalg": "7f91a10c242fde1253e44dcc1dd56730126c5e571e715ac099c4ca97c4b9ab03",
+    "release_geo": "22a88ff960cb790b2bab38d1717c66cc62b7f1ad56acf12c8a16282dd4ae9ae5",
+    "consumidor": "e8259277591cc01f81b5a6ce231bef0ee5cfd12398fda9da8dcb46ed9e0d9c0d",
+    "sanitizado_numalg": "06405360fbf04289852bbd4818e3926d67732f1890a1af9c7d89c73480681f1c",
+    "sanitizado_geo": "a22e2cfc0c7537f19026f3f9cb5fa72ae1bf6468d4c2a1d44994ac14366b6af0",
+    "jacobiano_c": "737890db92fb4fbbed4782be2f27a8e5837fd2496bbf2d8888aab2364c12612a",
+    "api_abi": "500ea43e8cf8a41653d2d597315d8cdd151f4f95523cdf9953538d37ae98fb6e",
+    "r_check": "157ac10b502b24a9b2b25765ff277932e36341c69daf174b89efdbaec47de5ac",
+    "r_comparacion": "785c926997b4c81a92d86cbafefd69da0eda9923ec28a19643cef2b98cf663f7",
+    "python_tests": "744b1d97e6368349279cbcdb88083350c7e00b526bec9a7b16a87c93a34f1055",
+    "python_jacobiano": "89537d04aa5b99652d1b28e16d604bc9e8b013fc3adba83b63beb5a1958ad373",
+    "oraculo": "d929f5782ab96b81da38bb7591024a6bbc0e1c6f2c9eb9434f5175194e980f2f",
+    "limites": "fc9b54c9f3c41e7e15f780c4e22856b8b5e6139d39620036655ddfdef60f27a6",
+    "macos": "e28ed54625ac0bcd21301f278e2d4f91e976ae639308e2f033bf5f387287ecb7"
+  }
+}

@@ -119,3 +119,34 @@ void vmar_geo_b_bridge(int *op,double *a,int *ac,double *b,int *bc,double *out,i
     if(!op||!ac||!bc||!oc||*ac<0||*bc<0||*oc<0){*status=VMAR_GEO_ERR_ARGUMENT;return;}
     *status=vmar_geo_b_eval(*op,a,(size_t)*ac,b,(size_t)*bc,out,(size_t)*oc);
 }
+
+uint32_t vmar_geo_h_abi(void){return 10000u;}
+
+void vmar_geo_lie_jacobian_h_workspace_bridge(int *group,int *matrix_doubles,
+    int *workspace_doubles,int *status){
+    if(!status)return;
+    if(!group||!matrix_doubles||!workspace_doubles){*status=VMAR_GEO_ERR_ARGUMENT;return;}
+    size_t m=0,w=0,i=0;
+    vmar_geo_status s=vmar_geo_lie_jacobian_h_workspace((vmar_geo_group)*group,&m,&w,&i);
+    if(s!=VMAR_GEO_OK){*status=s;return;}
+    if(m>(size_t)INT_MAX||w>(size_t)INT_MAX||i>256){*status=VMAR_GEO_ERR_CAPACITY;return;}
+    *matrix_doubles=(int)m;*workspace_doubles=(int)w;*status=VMAR_GEO_OK;
+}
+
+void vmar_geo_lie_jacobian_h_bridge(int *group,double *x,int *xc,int *right,
+    double *out,int *oc,double *workspace,int *workspace_capacity,
+    int *iteration_budget,int *status){
+    if(!status)return;
+    if(!group||!xc||!right||!oc||!workspace_capacity||!iteration_budget||
+       *xc<0||*oc<0||*workspace_capacity<0||*iteration_budget<=0){
+        *status=VMAR_GEO_ERR_ARGUMENT;return;
+    }
+    size_t m=0,w=0,index_count=0;
+    vmar_geo_status s=vmar_geo_lie_jacobian_h_workspace((vmar_geo_group)*group,&m,&w,&index_count);
+    if(s!=VMAR_GEO_OK){*status=s;return;}
+    if(index_count>256){*status=VMAR_GEO_ERR_CAPACITY;return;}
+    size_t index_workspace[256];
+    *status=vmar_geo_lie_jacobian_h((vmar_geo_group)*group,x,(size_t)*xc,*right,
+        out,(size_t)*oc,workspace,(size_t)*workspace_capacity,index_workspace,256,
+        (size_t)*iteration_budget);
+}

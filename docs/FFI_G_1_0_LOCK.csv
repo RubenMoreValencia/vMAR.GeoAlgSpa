@@ -1,0 +1,4 @@
+symbol,abi,signature,contract
+vmar_geo_h_abi,10000,uint32_t(void),Returns the independent G protocol version
+vmar_geo_lie_jacobian_h_workspace_bridge,10000,"void(int* group,int* matrix_doubles,int* workspace_doubles,int* status)",Queries flat row-major output and total caller-owned double workspace; indices are private fixed bounded bridge scratch
+vmar_geo_lie_jacobian_h_bridge,10000,"void(int* group,double* x,int* xc,int* right,double* out,int* oc,double* workspace,int* workspace_capacity,int* iteration_budget,int* status)",SO2/SO3/SE2/SE3 group ids 1..4; right 0/1; on success writes n*n matrix; on failure status is nonzero and output is not committed

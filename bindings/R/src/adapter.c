@@ -5,8 +5,12 @@
 #include <stdint.h>
 typedef void (*old_bridge)(int*,double*,double*,double*,int*,int*);
 typedef void (*bridge)(int*,double*,int*,double*,int*,double*,int*,int*);
+typedef void (*h_workspace_bridge)(int*,int*,int*,int*);
+typedef void (*h_run_bridge)(int*,double*,int*,int*,double*,int*,double*,int*,int*,int*);
 static old_bridge legacy;
 static bridge a_bridge,b_bridge,c_bridge,d_bridge,e_bridge,f_bridge;
+static h_workspace_bridge h_sizes_bridge;
+static h_run_bridge h_run;
 static SEXP geo_bind_d(SEXP p,SEXP abi){
  if(TYPEOF(p)!=EXTPTRSXP||TYPEOF(abi)!=EXTPTRSXP) Rf_error("Invalid D symbols");
  bridge x=(bridge)R_ExternalPtrAddrFn(p);
@@ -28,6 +32,14 @@ static SEXP geo_bind_f(SEXP p,SEXP abi){
  if(!x||!f||f()!=10000) Rf_error("Incompatible F ABI");
  f_bridge=x;return R_NilValue;
 }
+static SEXP geo_bind_h(SEXP p_sizes,SEXP p_run,SEXP abi){
+ if(TYPEOF(p_sizes)!=EXTPTRSXP||TYPEOF(p_run)!=EXTPTRSXP||TYPEOF(abi)!=EXTPTRSXP) Rf_error("Invalid H symbols");
+ h_workspace_bridge sizes=(h_workspace_bridge)R_ExternalPtrAddrFn(p_sizes);
+ h_run_bridge run=(h_run_bridge)R_ExternalPtrAddrFn(p_run);
+ uint32_t (*f)(void)=(uint32_t(*)(void))R_ExternalPtrAddrFn(abi);
+ if(!sizes||!run||!f||f()!=10000) Rf_error("Incompatible NumAlg integration ABI");
+ h_sizes_bridge=sizes;h_run=run;return R_NilValue;
+}
 static SEXP geo_bind(SEXP p,SEXP a,SEXP b,SEXP c,SEXP abi_a,SEXP abi_b,SEXP abi_c){
     if(TYPEOF(p)!=EXTPTRSXP||TYPEOF(a)!=EXTPTRSXP||TYPEOF(b)!=EXTPTRSXP||TYPEOF(c)!=EXTPTRSXP) Rf_error("Invalid native symbols");
     old_bridge x=(old_bridge)R_ExternalPtrAddrFn(p);
@@ -48,8 +60,19 @@ WRAP(geo_c,c_bridge)
 WRAP(geo_d,d_bridge)
 WRAP(geo_e,e_bridge)
 WRAP(geo_f,f_bridge)
+static void geo_h_sizes(int *group,int *matrix_doubles,int *workspace_doubles,int *status){
+ if(!h_sizes_bridge)Rf_error("Motor H not bound");
+ h_sizes_bridge(group,matrix_doubles,workspace_doubles,status);
+}
+static void geo_h(int *group,double *x,int *xc,int *right,double *out,int *oc,
+                  double *workspace,int *workspace_capacity,int *budget,int *status){
+ if(!h_run)Rf_error("Motor H not bound");
+ h_run(group,x,xc,right,out,oc,workspace,workspace_capacity,budget,status);
+}
 static const R_NativePrimitiveArgType legacy_types[]={INTSXP,REALSXP,REALSXP,REALSXP,INTSXP,INTSXP};
 static const R_NativePrimitiveArgType bridge_types[]={INTSXP,REALSXP,INTSXP,REALSXP,INTSXP,REALSXP,INTSXP,INTSXP};
+static const R_NativePrimitiveArgType h_size_types[]={INTSXP,INTSXP,INTSXP,INTSXP};
+static const R_NativePrimitiveArgType h_run_types[]={INTSXP,REALSXP,INTSXP,INTSXP,REALSXP,INTSXP,REALSXP,INTSXP,INTSXP,INTSXP};
 static const R_CMethodDef c_methods[]={
  {"geo_legacy",(DL_FUNC)&geo_legacy,6,(R_NativePrimitiveArgType*)legacy_types},
  {"geo_a",(DL_FUNC)&geo_a,8,(R_NativePrimitiveArgType*)bridge_types},
@@ -58,6 +81,8 @@ static const R_CMethodDef c_methods[]={
  {"geo_d",(DL_FUNC)&geo_d,8,(R_NativePrimitiveArgType*)bridge_types},
  {"geo_e",(DL_FUNC)&geo_e,8,(R_NativePrimitiveArgType*)bridge_types},
  {"geo_f",(DL_FUNC)&geo_f,8,(R_NativePrimitiveArgType*)bridge_types},
+ {"geo_h_sizes",(DL_FUNC)&geo_h_sizes,4,(R_NativePrimitiveArgType*)h_size_types},
+ {"geo_h",(DL_FUNC)&geo_h,10,(R_NativePrimitiveArgType*)h_run_types},
  {NULL,NULL,0,NULL}};
-static const R_CallMethodDef call_methods[]={{"geo_bind",(DL_FUNC)&geo_bind,7},{"geo_bind_d",(DL_FUNC)&geo_bind_d,2},{"geo_bind_e",(DL_FUNC)&geo_bind_e,2},{"geo_bind_f",(DL_FUNC)&geo_bind_f,2},{NULL,NULL,0}};
+static const R_CallMethodDef call_methods[]={{"geo_bind",(DL_FUNC)&geo_bind,7},{"geo_bind_d",(DL_FUNC)&geo_bind_d,2},{"geo_bind_e",(DL_FUNC)&geo_bind_e,2},{"geo_bind_f",(DL_FUNC)&geo_bind_f,2},{"geo_bind_h",(DL_FUNC)&geo_bind_h,3},{NULL,NULL,0}};
 void attribute_visible R_init_vmar_geoalgspa(DllInfo *dll){R_registerRoutines(dll,c_methods,call_methods,NULL,NULL);R_useDynamicSymbols(dll,FALSE);R_forceSymbols(dll,TRUE);}

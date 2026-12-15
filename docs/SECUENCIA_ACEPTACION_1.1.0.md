@@ -1,6 +1,6 @@
 # Secuencia de aceptación en macOS — vMAR.GeoAlgSpa 1.1.0 GEO-H02
 
-Esta secuencia sigue el flujo empleado en las implementaciones del proyecto: **CLion/C23 → consumidor instalado → R/RStudio → Python → auditoría**. Usa las carpetas existentes del usuario y deja NumAlg fijado en la revisión 1.2.0. El runner histórico `run_in_RStudio_MP_F3_Final.R` y el script `validar_mpf3final.sh` corresponden a GeoAlgSpa 1.0.0; no usarlos para aceptar la versión 1.1.0.
+Esta secuencia sigue el flujo empleado en las implementaciones del proyecto: **CLion/C23 → consumidor instalado → R/RStudio → Python → auditoría**. Usa las carpetas existentes del usuario y deja NumAlg fijado en la revisión 1.2.0. El runner histórico `run_in_RStudio_MP_F3_Final.R` y el script `validar_mpf3final.sh` corresponden a GeoAlgSpa 1.0.0; no usarlos para aceptar esta candidata.
 
 ## Rutas de trabajo
 
@@ -88,4 +88,4 @@ Revisar además `ctest_release.log`, `ctest_sanitize.log`, `consumer_ctest.log`,
 
 ## 6. Cierre y publicación
 
-Los gates Release, ASan/UBSan, consumidor, API/ABI, R y Python están reportados en PASS. La Directiva DEH se reconciliará en `docs/ACTA_PUBLICACION_1.1.0.md`, incluidos los límites de la evidencia histórica 1.0.0. GEO-H03 permanece condicionado a evidencia de un consumidor que supere 16 factores.
+Los gates Release, ASan/UBSan, consumidor, API/ABI, R y Python están reportados en PASS. Antes de preparar el commit/tag `v1.1.0`, conservar la carpeta de evidencia, verificar la integridad del árbol fuente y revisar el diff. GEO-H03 permanece condicionado a evidencia de un consumidor que supere 16 factores.
